@@ -1,0 +1,856 @@
+<title>Bussit — Community Home Revamp</title>
+
+<style>
+  /* ============ PAGE TOKENS ============ */
+  :root {
+    --paper:      #FCFCFA;
+    --surface:    #FFFFFF;
+    --sunken:     #F4F4F1;
+    --ink:        #16171A;
+    --ink-2:      #565B64;
+    --ink-3:      #82868F;
+    --rule:       #E4E4E0;
+    --rule-2:     #CFCFC9;
+    --crit:       #A93226;
+    --crit-bg:    #FBEEEC;
+    --warn:       #8A6600;
+    --warn-bg:    #FAF3E2;
+    --ok:         #2C6A50;
+    --ok-bg:      #EBF3EF;
+    --brand:      #EEC340;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper:   #0F1012;
+      --surface: #16181B;
+      --sunken:  #1C1F23;
+      --ink:     #ECEDEF;
+      --ink-2:   #A2A7B0;
+      --ink-3:   #7A7F88;
+      --rule:    #26282D;
+      --rule-2:  #383B41;
+      --crit:    #E8837A;
+      --crit-bg: #2A1A18;
+      --warn:    #E3B860;
+      --warn-bg: #2A2317;
+      --ok:      #77C4A2;
+      --ok-bg:   #16241E;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper:   #0F1012;
+    --surface: #16181B;
+    --sunken:  #1C1F23;
+    --ink:     #ECEDEF;
+    --ink-2:   #A2A7B0;
+    --ink-3:   #7A7F88;
+    --rule:    #26282D;
+    --rule-2:  #383B41;
+    --crit:    #E8837A;
+    --crit-bg: #2A1A18;
+    --warn:    #E3B860;
+    --warn-bg: #2A2317;
+    --ok:      #77C4A2;
+    --ok-bg:   #16241E;
+  }
+  :root[data-theme="light"] {
+    --paper:   #FCFCFA;
+    --surface: #FFFFFF;
+    --sunken:  #F4F4F1;
+    --ink:     #16171A;
+    --ink-2:   #565B64;
+    --ink-3:   #82868F;
+    --rule:    #E4E4E0;
+    --rule-2:  #CFCFC9;
+    --crit:    #A93226;
+    --crit-bg: #FBEEEC;
+    --warn:    #8A6600;
+    --warn-bg: #FAF3E2;
+    --ok:      #2C6A50;
+    --ok-bg:   #EBF3EF;
+  }
+
+  * { box-sizing: border-box; }
+
+  .doc {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    padding: 0 24px 96px;
+    overflow-x: hidden;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; }
+
+  /* ---- masthead ---- */
+  .mast { padding: 64px 0 40px; border-bottom: 1px solid var(--rule); }
+  .eyebrow {
+    font-size: 11px; font-weight: 600; letter-spacing: .14em;
+    text-transform: uppercase; color: var(--ink-3);
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+  }
+  .mast h1 {
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    font-size: clamp(34px, 6vw, 50px); line-height: 1.06; font-weight: 600;
+    margin: 14px 0 0; letter-spacing: -.015em; text-wrap: balance;
+  }
+  .mast .lede {
+    margin: 18px 0 0; font-size: 17px; color: var(--ink-2); max-width: 60ch;
+  }
+  .metastrip {
+    display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 26px;
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+    font-size: 12px; color: var(--ink-3);
+  }
+  .metastrip b { color: var(--ink-2); font-weight: 500; }
+
+  /* ---- sections ---- */
+  section { padding-top: 56px; }
+  h2 {
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    font-size: 30px; line-height: 1.2; font-weight: 600; letter-spacing: -.01em;
+    margin: 0 0 6px; text-wrap: balance;
+  }
+  h2 .num {
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+    font-size: 12px; color: var(--ink-3); font-weight: 500;
+    display: block; margin-bottom: 10px; letter-spacing: .1em;
+  }
+  h3 {
+    font-size: 15px; font-weight: 700; letter-spacing: -.005em;
+    margin: 32px 0 8px;
+  }
+  p { margin: 0 0 14px; max-width: 68ch; }
+  .doc a { color: var(--ink); }
+  strong { font-weight: 650; }
+  code {
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+    font-size: .87em; background: var(--sunken); padding: 1px 5px;
+    border-radius: 4px; border: 1px solid var(--rule);
+  }
+  ul { margin: 0 0 14px; padding-left: 20px; max-width: 68ch; }
+  li { margin-bottom: 7px; }
+
+  .callout {
+    border-left: 2px solid var(--rule-2); padding: 2px 0 2px 18px;
+    margin: 22px 0; color: var(--ink-2); font-size: 15px; max-width: 66ch;
+  }
+  .callout.flag { border-left-color: var(--crit); }
+
+  /* ---- tables ---- */
+  .tw { overflow-x: auto; margin: 18px 0 8px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; min-width: 560px; }
+  th {
+    text-align: left; font-size: 11px; letter-spacing: .09em; text-transform: uppercase;
+    color: var(--ink-3); font-weight: 600; padding: 0 14px 8px 0;
+    border-bottom: 1px solid var(--rule-2); white-space: nowrap;
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+  }
+  td { padding: 11px 14px 11px 0; border-bottom: 1px solid var(--rule); vertical-align: top; line-height: 1.5; }
+  td.mono, .mono {
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+    font-size: 12.5px; font-variant-numeric: tabular-nums;
+  }
+  .sev { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+    font-size: 10.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+    padding: 2px 7px; border-radius: 3px; white-space: nowrap; }
+  .sev.hi { background: var(--crit-bg); color: var(--crit); }
+  .sev.md { background: var(--warn-bg); color: var(--warn); }
+  .sev.lo { background: var(--sunken); color: var(--ink-2); }
+  .pass { color: var(--ok); font-weight: 600; }
+  .fail { color: var(--crit); font-weight: 600; }
+
+  /* ---- swatches ---- */
+  .sw { display: inline-block; width: 15px; height: 15px; border-radius: 3px;
+        border: 1px solid rgba(128,128,128,.35); vertical-align: -3px; margin-right: 8px; }
+
+  /* ---- anatomy diagram ---- */
+  .anat { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px;
+          padding: 20px; margin: 20px 0; }
+  .anat-title { font-size: 11px; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--ink-3); font-weight: 600; margin-bottom: 14px;
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace; }
+  .anat svg { display: block; width: 100%; height: auto; }
+
+  /* ============ PHONE MOCKUPS ============ */
+  .stage {
+    margin: 28px -24px 0; padding: 40px 24px 44px;
+    background: var(--sunken); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+    overflow-x: auto;
+  }
+  .stage-inner { display: flex; gap: 40px; width: max-content; margin: 0 auto; padding: 0 4px; }
+  .phone-col { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .phone-label {
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+    font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); font-weight: 600;
+  }
+
+  /* Phone shell — self-contained theme, independent of page theme */
+  .ph {
+    width: 390px; height: 844px; border-radius: 42px; overflow: hidden;
+    position: relative; flex: none;
+    box-shadow: 0 1px 2px rgba(0,0,0,.14), 0 18px 44px rgba(0,0,0,.16);
+    font-family: -apple-system, system-ui, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+    display: flex; flex-direction: column;
+    background: var(--p-bg); color: var(--p-text);
+    -webkit-font-smoothing: antialiased;
+  }
+  .ph--light {
+    --p-bg:#FFFFFF; --p-surface:#FFFFFF; --p-sunken:#F3F4F6; --p-raised:#FFFFFF;
+    --p-text:#0F1115; --p-text2:#5B6472; --p-text3:#6B7482;
+    --p-border:#E8EAED; --p-border2:#D6DAE0;
+    --p-brand:#EEC340; --p-brand-strong:#8A6600; --p-brand-ink:#1A1206;
+    --p-scrim: rgba(10,12,16,.62);
+    --p-overlay: rgba(16,18,22,.72);
+  }
+  .ph--dark {
+    --p-bg:#0E0F11; --p-surface:#16181B; --p-sunken:#1E2126; --p-raised:#1E2126;
+    --p-text:#F2F4F7; --p-text2:#A6AEBB; --p-text3:#78828F;
+    --p-border:#24272C; --p-border2:#31353C;
+    --p-brand:#EEC340; --p-brand-strong:#F5CE5B; --p-brand-ink:#1A1206;
+    --p-scrim: rgba(0,0,0,.66);
+    --p-overlay: rgba(0,0,0,.6);
+  }
+
+  .ph svg { display: block; }
+
+  /* status bar */
+  .st { height: 54px; flex: none; display: flex; align-items: flex-end; justify-content: space-between;
+        padding: 0 26px 8px; font-size: 15px; font-weight: 600; letter-spacing: -.01em; }
+  .st-r { display: flex; align-items: center; gap: 6px; }
+
+  /* header */
+  .hd { flex: none; height: 52px; display: flex; align-items: center; justify-content: space-between;
+        padding: 0 8px 0 16px; }
+  .hd h1 { font-size: 24px; font-weight: 700; letter-spacing: -.02em; margin: 0; }
+  .tap { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
+         color: var(--p-text); flex: none; }
+
+  /* scroll body */
+  .bd { flex: 1; overflow-y: auto; overscroll-behavior: contain; }
+  .bd::-webkit-scrollbar { width: 0; height: 0; }
+
+  /* composer */
+  .cmp { display: flex; align-items: center; gap: 10px; padding: 4px 16px 14px; }
+  .cmp-field { flex: 1; height: 42px; border-radius: 21px; background: var(--p-sunken);
+    display: flex; align-items: center; justify-content: space-between; padding: 0 12px 0 14px; }
+  .cmp-field span { font-size: 14.5px; color: var(--p-text3); }
+  .cmp-field .ic { color: var(--p-text2); }
+
+  /* stories */
+  .rail { display: flex; gap: 10px; padding: 0 16px 16px; overflow-x: auto; }
+  .rail::-webkit-scrollbar { height: 0; }
+  .story { width: 96px; height: 132px; border-radius: 14px; flex: none; position: relative;
+           overflow: hidden; }
+  .story-add { background: var(--p-sunken); border: 1px solid var(--p-border);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
+  .story-add .plus { width: 34px; height: 34px; border-radius: 50%; background: var(--p-brand);
+    color: var(--p-brand-ink); display: grid; place-items: center; }
+  .story-add span { font-size: 11.5px; font-weight: 600; color: var(--p-text2); }
+  .story-img { position: absolute; inset: 0; }
+  .story-scrim { position: absolute; left: 0; right: 0; bottom: 0; height: 56px;
+    background: linear-gradient(to top, rgba(0,0,0,.72), rgba(0,0,0,0)); }
+  .story-name { position: absolute; left: 8px; right: 8px; bottom: 8px; color: #fff;
+    font-size: 11.5px; font-weight: 600; letter-spacing: -.005em;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .story-av { position: absolute; top: 8px; left: 8px; width: 28px; height: 28px; border-radius: 50%;
+    border: 2px solid var(--p-brand); box-shadow: 0 0 0 1.5px rgba(0,0,0,.35); overflow: hidden; }
+  .story-av.seen { border-color: rgba(255,255,255,.72); }
+
+  .divider { height: 1px; background: var(--p-border); margin: 0 0 0; }
+
+  /* post */
+  .post { padding: 14px 0 6px; border-bottom: 1px solid var(--p-border); }
+  .post-hd { display: flex; align-items: center; gap: 10px; padding: 0 6px 0 16px; }
+  .av { width: 40px; height: 40px; border-radius: 50%; flex: none; overflow: hidden; }
+  .post-id { flex: 1; min-width: 0; }
+  .post-id .nm { font-size: 15px; font-weight: 650; letter-spacing: -.01em; line-height: 20px; }
+  .post-id .mt { font-size: 12.5px; color: var(--p-text3); line-height: 16px; }
+  .cap { font-size: 15px; line-height: 21px; padding: 10px 16px 0; letter-spacing: -.005em; }
+  .cap .more { color: var(--p-text3); }
+  .media { margin: 12px 16px 0; border-radius: 12px; overflow: hidden; position: relative; }
+  .pill { position: absolute; top: 10px; right: 10px; background: var(--p-overlay); color: #fff;
+    font-size: 11.5px; font-weight: 650; padding: 3px 9px; border-radius: 11px;
+    font-variant-numeric: tabular-nums; letter-spacing: .01em; }
+  .playbtn { position: absolute; inset: 0; display: grid; place-items: center; }
+  .playbtn i { width: 52px; height: 52px; border-radius: 50%; background: var(--p-overlay);
+    display: grid; place-items: center; color: #fff; }
+
+  /* action row — single, consolidated */
+  .acts { display: flex; align-items: center; padding: 2px 8px 0 8px; }
+  .act { height: 44px; min-width: 44px; padding: 0 8px; border-radius: 22px;
+    display: inline-flex; align-items: center; gap: 6px; color: var(--p-text2); }
+  .act .n { font-size: 13.5px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+  .act.on { color: var(--p-brand-strong); }
+  .act.spacer { flex: 1; min-width: 0; padding: 0; }
+
+  /* tab bar */
+  .tb { flex: none; height: 84px; border-top: 1px solid var(--p-border); background: var(--p-surface);
+    display: flex; align-items: flex-start; padding-top: 6px; position: relative; }
+  .tab { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px;
+    color: var(--p-text3); padding-top: 4px; }
+  .tab span { font-size: 10.5px; font-weight: 600; letter-spacing: .005em; }
+  .tab.on { color: var(--p-text); }
+  .fab { width: 54px; height: 54px; border-radius: 50%; background: var(--p-brand);
+    color: var(--p-brand-ink); display: grid; place-items: center; flex: none;
+    margin-top: -12px; box-shadow: 0 4px 12px rgba(238,195,64,.34); }
+  .tab-av { width: 24px; height: 24px; border-radius: 50%; overflow: hidden; }
+  .tab.on .tab-av { box-shadow: 0 0 0 2px var(--p-text); }
+  .homebar { position: absolute; left: 50%; transform: translateX(-50%); bottom: 9px;
+    width: 134px; height: 5px; border-radius: 3px; background: var(--p-text); opacity: .82; }
+
+  /* photo placeholders */
+  .ph-a { background: linear-gradient(148deg,#8FA68C 0%,#C9C2A4 42%,#6F5E4B 100%); }
+  .ph-b { background: linear-gradient(160deg,#B9BCC4 0%,#8E939E 38%,#C4776A 100%); }
+  .ph-c { background: linear-gradient(150deg,#D8C7B2 0%,#A8907A 55%,#59504A 100%); }
+  .ph-d { background: linear-gradient(140deg,#6E7F96 0%,#98A3B0 50%,#40484F 100%); }
+  .ph-e { background: linear-gradient(155deg,#C6A87C 0%,#7E6A52 60%,#3E3630 100%); }
+  .ph-f { background: linear-gradient(135deg,#9AA98F 0%,#6D7A63 100%); }
+  .ph-g { background: linear-gradient(135deg,#A98F9A 0%,#7A636D 100%); }
+  .ph-h { background: linear-gradient(135deg,#8F9AA9 0%,#63707A 100%); }
+
+  .caption {
+    font-size: 13px; color: var(--ink-3); max-width: 62ch; margin: 22px auto 0;
+    text-align: center; line-height: 1.55;
+  }
+
+  /* keyboard focus */
+  .doc :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 3px; }
+
+  @media (max-width: 720px) {
+    .doc { padding: 0 18px 72px; }
+    .stage { margin: 28px -18px 0; padding: 32px 18px 36px; }
+    .stage-inner { margin: 0; }
+  }
+</style>
+
+<!-- icon sprite: one family, 24 grid, 1.8 stroke, round caps/joins -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="i-search"><circle cx="11" cy="11" r="7"/><path d="M16.2 16.2 21 21"/></g>
+    <g id="i-image"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3.5 16.5 8 12l4 3.5 3-2.5 5.5 4.5"/><circle cx="15.5" cy="8.5" r="1.4"/></g>
+    <g id="i-plus"><path d="M12 5.5v13M5.5 12h13"/></g>
+    <g id="i-more"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></g>
+    <g id="i-up"><path d="M6.5 10.5V20H4.2A1.2 1.2 0 0 1 3 18.8v-7.1a1.2 1.2 0 0 1 1.2-1.2z"/><path d="M6.5 10.5 10.8 3.6a1 1 0 0 1 1.8.5V9.4h5.1a2 2 0 0 1 2 2.35l-1.05 6.4A2 2 0 0 1 15.85 20H6.5z"/></g>
+    <g id="i-down"><path d="M6.5 13.5V4H4.2A1.2 1.2 0 0 0 3 5.2v7.1a1.2 1.2 0 0 0 1.2 1.2z"/><path d="M6.5 13.5 10.8 20.4a1 1 0 0 0 1.8-.5V14.6h5.1a2 2 0 0 0 2-2.35l-1.05-6.4A2 2 0 0 0 15.85 4H6.5z"/></g>
+    <g id="i-comment"><path d="M20 4.5H4a1.3 1.3 0 0 0-1.3 1.3v9.4A1.3 1.3 0 0 0 4 16.5h2.9v3.9l4.6-3.9H20a1.3 1.3 0 0 0 1.3-1.3V5.8A1.3 1.3 0 0 0 20 4.5z"/></g>
+    <g id="i-save"><path d="M6.5 3.5h11a1 1 0 0 1 1 1v16l-6.5-3.9L5.5 20.5v-16a1 1 0 0 1 1-1z"/></g>
+    <g id="i-home"><path d="M3.2 10.3 12 3.4l8.8 6.9v8.5a1.3 1.3 0 0 1-1.3 1.3h-4.4v-6.2H8.9v6.2H4.5a1.3 1.3 0 0 1-1.3-1.3z"/></g>
+    <g id="i-buzz"><path d="M8.6 15.4H5.4A1.4 1.4 0 0 1 4 14V5.9a1.4 1.4 0 0 1 1.4-1.4h10.2A1.4 1.4 0 0 1 17 5.9v2"/><path d="M18.6 9.6h-8.2a1.4 1.4 0 0 0-1.4 1.4v7a1.4 1.4 0 0 0 1.4 1.4h5.6l3 2.1v-2.1h-.4a1.4 1.4 0 0 0 1.4-1.4v-7a1.4 1.4 0 0 0-1.4-1.4z"/></g>
+    <g id="i-play"><path d="M9.5 7.6 17 12l-7.5 4.4z"/></g>
+  </defs>
+</svg>
+
+<div class="doc">
+<div class="wrap">
+
+  <header class="mast">
+    <div class="eyebrow">Bussit · Revamp · Phase 1</div>
+    <h1>Community Home</h1>
+    <p class="lede">A structural and visual reset of the feed — grounded in measurements taken from the existing Figma file, not impressions. Below: what's wrong, what stays, the token system that fixes it, and the redesigned screen in both themes.</p>
+    <div class="metastrip">
+      <div><b>Source</b> Bussit-test · Final Design</div>
+      <div><b>Old node</b> <span class="mono">2383:7580</span></div>
+      <div><b>Frame</b> 390 × 1515</div>
+      <div><b>Status</b> Proposal — nothing written to Figma</div>
+    </div>
+  </header>
+
+  <!-- ===================== 1. OLD DESIGN ANALYSIS ===================== -->
+  <section>
+    <h2><span class="num">01 — AUDIT</span>Old design analysis</h2>
+
+    <p>The screen is built as <strong>five stacked regions</strong> inside a 358 px content column on a 390 px frame: title bar (40), composer (48), story rail (152), feed (1215), tab bar (80 + 20 indicator). The bones are sound — this is a recognisable social feed and people will know how to use it. The problems are almost all in the <em>layer below</em> the layout: the component definitions, the spacing decisions, and the token set.</p>
+
+    <p>Three findings sit above the rest, because they aren't taste calls — they're defects.</p>
+
+    <h3>Finding 1 — Every post renders its actions twice</h3>
+    <p>Each post carries two separate rows stacked on top of each other. First a text row (<code>Frame 2147224759</code>, h 21) reading <span class="mono">8 Like · 8 Dislike · 12 Comments</span>. Then, 8 px below it, an icon row (<code>Frame 2147224238</code>, h 20) with thumbs-up, thumbs-down, comment and save. The same three quantities are stated twice, and neither row is obviously the tappable one. That's <strong>60 px of chrome per post</strong> spent on duplicated information — roughly 14% of a post's height.</p>
+
+    <h3>Finding 2 — The third post has a <em>third</em> action row</h3>
+    <p>Post 3 (<code>2383:7727</code>) contains the text row and the icon row inside <code>2383:7741</code>, and then a further icon-plus-count row at <code>2383:7769</code> using different spacing again (groups at x 0 / 51 / 101 instead of 0 / 54 / 68). Three variants of one component exist in a single screenshot. This is what "weak component consistency" looks like when you measure it.</p>
+
+    <h3>Finding 3 — Two icons physically overlap</h3>
+    <p>In the icon row, the like glyph occupies x 0–20, dislike sits at x 54–74, and comment starts at x 68. <strong>Dislike and comment overlap by 6 px.</strong> It reads as "cramped" but it is literally a collision, and it is repeated in every post.</p>
+
+    <div class="anat">
+      <div class="anat-title">Post action area — measured, current build</div>
+      <svg viewBox="0 0 700 208" role="img" aria-label="Diagram showing the current post action area with two duplicated rows and a six pixel icon overlap">
+        <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">
+          <rect x="0" y="10" width="700" height="42" rx="4" fill="none" stroke="currentColor" stroke-opacity=".18"/>
+          <text x="12" y="36" fill="currentColor" font-size="13" font-family="system-ui">8 Like</text>
+          <text x="92" y="36" fill="currentColor" font-size="13" font-family="system-ui">8 Dislike</text>
+          <text x="560" y="36" fill="currentColor" font-size="13" font-family="system-ui">12 Comments</text>
+          <text x="628" y="8" fill="currentColor" fill-opacity=".55">row 1 · h21</text>
+
+          <rect x="0" y="74" width="700" height="42" rx="4" fill="none" stroke="currentColor" stroke-opacity=".18"/>
+          <rect x="12" y="85" width="20" height="20" rx="3" fill="currentColor" fill-opacity=".3"/>
+          <rect x="66" y="85" width="20" height="20" rx="3" fill="#A93226" fill-opacity=".55"/>
+          <rect x="80" y="85" width="20" height="20" rx="3" fill="#A93226" fill-opacity=".55"/>
+          <rect x="662" y="85" width="20" height="20" rx="3" fill="currentColor" fill-opacity=".3"/>
+          <text x="628" y="72" fill="currentColor" fill-opacity=".55">row 2 · h20</text>
+
+          <path d="M80 128 L80 146 M100 128 L100 146 M80 137 L100 137" stroke="#A93226" stroke-width="1.4" fill="none"/>
+          <text x="108" y="141" fill="#A93226" font-size="11">6 px overlap — dislike ends at 74, comment starts at 68</text>
+
+          <path d="M0 168 L700 168" stroke="currentColor" stroke-opacity=".14"/>
+          <text x="0" y="190" fill="currentColor" fill-opacity=".6">Tap targets are 20 × 20. Apple HIG minimum is 44 × 44 — under a quarter of the required area.</text>
+        </g>
+      </svg>
+    </div>
+
+    <h3>What else the measurements show</h3>
+    <ul>
+      <li><strong>No spacing scale.</strong> Vertical gaps run 8, 12, 12, 16, 18, 20 px with no rule behind which is used where. Post-to-post is 20; avatar-to-media is 18; caption-to-actions is 12.</li>
+      <li><strong>The story rail is clipped, not peeked.</strong> Four 91 px cards at x 0 / 99 / 198 / 297 need 388 px inside a 358 px container. The fourth card is severed mid-body, which is why it renders as a floating avatar with no card behind it.</li>
+      <li><strong>Two incompatible story card layouts.</strong> "Add Story" puts a 52 px circle at centre (x 19.5, y 50) with its label at y 127; the other three put a 28 px circle top-left (x 8, y 12) with labels at y 130. Same component slot, different anatomy.</li>
+      <li><strong>Story names have no scrim.</strong> White 11 px text sits directly on photography — "Williams" is effectively unreadable against the bright frame behind it.</li>
+      <li><strong>Truncation is inconsistent.</strong> Posts 1 and 2 clamp to 2 lines with "…More". Post 3 runs 136 px tall (7 lines) with no clamp and is simply cut off by the tab bar.</li>
+      <li><strong>Post 3's body is not content.</strong> It is a verbatim image-generation prompt — "…Aesthetic and contemporary visual style, no text, perfect for a social media community post". It shipped into the design file as if it were a post.</li>
+      <li><strong>Mixed icon families.</strong> Four tabs use line icons; "Buss It" uses a full-colour illustrated character. The like glyph is filled green while its neighbours are outlines.</li>
+      <li><strong>Nested frames with no purpose.</strong> A single count sits inside <code>Frame 1984079095</code> → <code>Frame 2147224021</code> → <code>Frame 2147224225</code> → <code>Frame 2147224759</code>. Five wrappers deep for one number. Nothing is a named component, so nothing can be updated once.</li>
+    </ul>
+
+    <h3>The colour layer is the root cause</h3>
+    <p>The old screen resolves to a palette that shares <strong>not one value</strong> with the new Light/Dark direction:</p>
+
+    <div class="tw">
+      <table>
+        <thead><tr><th>Old screen token</th><th>Value</th><th>On white</th><th>Verdict</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">Primary</td><td class="mono"><span class="sw" style="background:#466177"></span>#466177</td><td class="mono">6.49 : 1</td><td class="pass">Passes</td></tr>
+          <tr><td class="mono">Neutral/Grey-60</td><td class="mono"><span class="sw" style="background:#8d9a9b"></span>#8d9a9b</td><td class="mono">2.65 : 1</td><td class="fail">Fails AA</td></tr>
+          <tr><td class="mono">Primary/Green-50</td><td class="mono"><span class="sw" style="background:#21ab70"></span>#21ab70</td><td class="mono">2.95 : 1</td><td class="fail">Fails 3:1 UI</td></tr>
+          <tr><td class="mono">Secondary</td><td class="mono"><span class="sw" style="background:#b7bf49"></span>#b7bf49</td><td class="mono">1.99 : 1</td><td class="fail">Unusable</td></tr>
+          <tr><td class="mono">Black variation</td><td class="mono"><span class="sw" style="background:#2b144a"></span>#2b144a</td><td class="mono">—</td><td>Orphan purple</td></tr>
+          <tr><td class="mono">Linear</td><td class="mono">(empty)</td><td class="mono">—</td><td class="fail">Broken</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>Meanwhile the new Sign-up / Log-in screens use an entirely separate set — <code>Bg #131313</code>, <code>Color-btn-bg #eec340</code>, <code>Color-accent #3b5998</code>, <code>primary/500 #518058</code>. So a user moving from onboarding into the feed crosses an invisible border between two unrelated design systems. That, more than any single spacing value, is why the app reads as inconsistent.</p>
+
+    <p>Both sets carry the same structural faults: five aliases resolving to <code>#FFFFFF</code>, three to <code>#000000</code>, two competing spacing scales (<code>Space/s4=8</code> vs <code>Spacing/Space-4=16</code>), an empty <code>Golden</code> variable where the brand colour should live, a leaked Facebook blue (<code>#3b5998</code>) and a leaked green (<code>#518058</code>) in a yellow brand. And opacity is baked into hex — the divider is white at 5% (<code>#d9d9d90d</code>), computed against <code>#131313</code>. <strong>On a white background that divider is invisible.</strong> Alpha-on-dark tokens cannot be theme-flipped, which is the mechanical reason light mode will never feel like a peer of dark mode on the current system.</p>
+
+    <p>On the dark screens, <code>Text/Color-text-paragraph #5a5a5a</code> on <code>Bg #131313</code> measures <span class="mono fail">2.69 : 1</span>. The entire secondary copy layer is below legibility.</p>
+  </section>
+
+  <!-- ===================== 2. KEY ISSUES ===================== -->
+  <section>
+    <h2><span class="num">02 — TRIAGE</span>Key issues, ranked</h2>
+    <p>Ordered by how much each one costs the user. Everything here is evidenced above.</p>
+
+    <div class="tw">
+      <table>
+        <thead><tr><th>Issue</th><th>Evidence</th><th>Severity</th></tr></thead>
+        <tbody>
+          <tr><td>Duplicated action rows; ambiguous affordance</td><td>Two rows, same data, 60 px per post</td><td><span class="sev hi">Critical</span></td></tr>
+          <tr><td>Tap targets far below minimum</td><td>20 × 20 vs 44 × 44 required</td><td><span class="sev hi">Critical</span></td></tr>
+          <tr><td>Body / meta text fails contrast</td><td>2.65 : 1 light · 2.69 : 1 dark</td><td><span class="sev hi">Critical</span></td></tr>
+          <tr><td>Two disconnected palettes across one app</td><td>Zero shared values, onboarding vs feed</td><td><span class="sev hi">Critical</span></td></tr>
+          <tr><td>Overlapping icons</td><td>6 px collision, every post</td><td><span class="sev hi">Critical</span></td></tr>
+          <tr><td>Alpha baked into colour tokens</td><td>5% white divider breaks in light mode</td><td><span class="sev hi">Critical</span></td></tr>
+          <tr><td>Three variants of one action component</td><td>Posts 1, 2 and 3 all differ</td><td><span class="sev md">High</span></td></tr>
+          <tr><td>Story rail clipped mid-card</td><td>388 px of cards in 358 px</td><td><span class="sev md">High</span></td></tr>
+          <tr><td>Unreadable story labels (no scrim)</td><td>White 11 px on open photography</td><td><span class="sev md">High</span></td></tr>
+          <tr><td>Inconsistent truncation</td><td>2-line clamp vs 7-line hard cut</td><td><span class="sev md">High</span></td></tr>
+          <tr><td>No spacing scale</td><td>8/12/16/18/20 used arbitrarily</td><td><span class="sev md">High</span></td></tr>
+          <tr><td>Mixed icon families and weights</td><td>Line icons + illustrated avatar + filled green</td><td><span class="sev md">High</span></td></tr>
+          <tr><td>Nothing is a named component</td><td>5-deep unnamed frame nesting</td><td><span class="sev md">High</span></td></tr>
+          <tr><td>No state tokens at all</td><td>No hover / pressed / disabled / selected</td><td><span class="sev md">High</span></td></tr>
+          <tr><td>Placeholder prompt shipped as post copy</td><td>Post 3 body</td><td><span class="sev lo">Medium</span></td></tr>
+          <tr><td>Card-inside-card nesting</td><td>Post wrapped in 3 redundant frames</td><td><span class="sev lo">Medium</span></td></tr>
+          <tr><td>Brand yellow used for a passive counter</td><td>"1/3" carousel pill</td><td><span class="sev lo">Medium</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ===================== 3. WHAT TO KEEP ===================== -->
+  <section>
+    <h2><span class="num">03 — PRESERVE</span>What to keep</h2>
+    <p>The revamp is a re-skin and a re-spacing, not a re-architecture. Everything below survives unchanged, because it is either working or it is load-bearing for a shipped app.</p>
+    <ul>
+      <li><strong>The five-region layout.</strong> Title → composer → stories → feed → tab bar. It's conventional in the right way; people don't need to relearn it.</li>
+      <li><strong>The action set: like, dislike, comment, save.</strong> No reposts. Confirmed with you, and matched to what's built.</li>
+      <li><strong>Story cards as image cards</strong>, not bare circles. Cards preview content, which suits a community built around products and outfits. Weverse and Substack both do this; Instagram's circles would lose information here.</li>
+      <li><strong>The centre FAB for posting.</strong> A distinctive, thumb-reachable primary action. Keep it, keep it yellow.</li>
+      <li><strong>The five tab slots and their labels</strong> — Home, Buzzins, +, Saved, Buss It. Names are brand vocabulary and shouldn't be flattened into generic ones.</li>
+      <li><strong>Composer at the top of the feed.</strong> It sets the expectation that this is a place you post, not only read.</li>
+      <li><strong>Brand yellow <span class="mono">#EEC340</span>.</strong> Distinctive and already established in onboarding. The problem was never the hue — only where it was applied.</li>
+      <li><strong>The 40 px search target</strong> in the header. It's the one control already at a sane size.</li>
+    </ul>
+  </section>
+
+  <!-- ===================== 4. VISUAL DIRECTION ===================== -->
+  <section>
+    <h2><span class="num">04 — DIRECTION</span>New visual direction</h2>
+
+    <p>The six reference apps you sent — Weverse, Instagram, Substack, Fabulous, Insight Timer, Yik Yak — share one trait worth naming. <strong>All six run a near-monochrome shell and spend colour only on identity and action.</strong> Weverse and Substack carry loud brands (yellow-adjacent, orange) yet their feed chrome is black on white; the brand shows up in the wordmark, the compose button, and the active tab. Nowhere else.</p>
+
+    <p>That is the direct answer to "overuse of yellow", and it's the direction here.</p>
+
+    <h3>Yellow earns three jobs, and only three</h3>
+    <ul>
+      <li><strong>Create</strong> — the FAB. The one thing we want people to do.</li>
+      <li><strong>Endorse</strong> — the active like state.</li>
+      <li><strong>New</strong> — the unwatched story ring.</li>
+    </ul>
+    <p>Everywhere else the interface is ink on paper. When yellow appears it now <em>means</em> something, which is what makes a brand colour feel intentional rather than decorative.</p>
+
+    <div class="callout">
+      Yellow is a <strong>surface and indicator colour, never a text colour on light</strong>. <span class="mono">#EEC340</span> on white measures <span class="mono">1.9 : 1</span> — invisible. Where yellow must carry meaning in type or an icon on a light ground, it darkens to <span class="mono">#8A6600</span> (<span class="mono">5.27 : 1</span>). Same brand, legible.
+    </div>
+
+    <h3>Content over chrome</h3>
+    <p>The old feed spends its vertical budget on interface. The new one spends it on posts: one action row instead of two or three, hairline separators instead of nested cards, and no surface behind a post at all — posts sit directly on the page. Fewer visible boxes, more room to breathe. This is also the "avoid excessive cards" instruction taken literally.</p>
+
+    <h3>State is carried by shape first, colour second</h3>
+    <p>An active like both <em>fills</em> and tints. Colour alone excludes anyone who can't distinguish it; shape change works for everyone and reads faster at 22 px.</p>
+
+    <h3>One icon family</h3>
+    <p>A single 24 px grid, 1.8 px stroke, round caps and joins, outline by default, solid for active states. The illustrated character in the tab bar becomes the user's own avatar with an ink ring when active — which is both consistent and more personal than a generic glyph.</p>
+  </section>
+
+  <!-- ===================== 5. COLOR SYSTEM ===================== -->
+  <section>
+    <h2><span class="num">05 — TOKENS</span>Light &amp; dark colour system</h2>
+
+    <p>Rebuilt as <strong>semantic tokens</strong>: names describe the job, not the value, so a component is written once and both themes fall out of it. Three rules govern the set — no aliases pointing at the same value, no opacity baked into hex, and every pairing meets AA before it ships.</p>
+
+    <div class="tw">
+      <table>
+        <thead><tr><th>Token</th><th>Light</th><th>Dark</th><th>Job</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">bg</td><td class="mono"><span class="sw" style="background:#FFFFFF"></span>#FFFFFF</td><td class="mono"><span class="sw" style="background:#0E0F11"></span>#0E0F11</td><td>Page ground</td></tr>
+          <tr><td class="mono">surface</td><td class="mono"><span class="sw" style="background:#FFFFFF"></span>#FFFFFF</td><td class="mono"><span class="sw" style="background:#16181B"></span>#16181B</td><td>Bars, sheets</td></tr>
+          <tr><td class="mono">surface-sunken</td><td class="mono"><span class="sw" style="background:#F3F4F6"></span>#F3F4F6</td><td class="mono"><span class="sw" style="background:#1E2126"></span>#1E2126</td><td>Composer, inputs</td></tr>
+          <tr><td class="mono">border-subtle</td><td class="mono"><span class="sw" style="background:#E8EAED"></span>#E8EAED</td><td class="mono"><span class="sw" style="background:#24272C"></span>#24272C</td><td>Hairlines</td></tr>
+          <tr><td class="mono">border-strong</td><td class="mono"><span class="sw" style="background:#D6DAE0"></span>#D6DAE0</td><td class="mono"><span class="sw" style="background:#31353C"></span>#31353C</td><td>Field outlines</td></tr>
+          <tr><td class="mono">text-primary</td><td class="mono"><span class="sw" style="background:#0F1115"></span>#0F1115</td><td class="mono"><span class="sw" style="background:#F2F4F7"></span>#F2F4F7</td><td>Names, body</td></tr>
+          <tr><td class="mono">text-secondary</td><td class="mono"><span class="sw" style="background:#5B6472"></span>#5B6472</td><td class="mono"><span class="sw" style="background:#A6AEBB"></span>#A6AEBB</td><td>Action labels</td></tr>
+          <tr><td class="mono">text-tertiary</td><td class="mono"><span class="sw" style="background:#6B7482"></span>#6B7482</td><td class="mono"><span class="sw" style="background:#78828F"></span>#78828F</td><td>Timestamps, hints</td></tr>
+          <tr><td class="mono">brand</td><td class="mono"><span class="sw" style="background:#EEC340"></span>#EEC340</td><td class="mono"><span class="sw" style="background:#EEC340"></span>#EEC340</td><td>FAB, rings — surfaces only</td></tr>
+          <tr><td class="mono">brand-strong</td><td class="mono"><span class="sw" style="background:#8A6600"></span>#8A6600</td><td class="mono"><span class="sw" style="background:#F5CE5B"></span>#F5CE5B</td><td>Brand as icon / text</td></tr>
+          <tr><td class="mono">brand-ink</td><td class="mono"><span class="sw" style="background:#1A1206"></span>#1A1206</td><td class="mono"><span class="sw" style="background:#1A1206"></span>#1A1206</td><td>Content on yellow</td></tr>
+          <tr><td class="mono">scrim</td><td class="mono">rgba(10,12,16,.62)</td><td class="mono">rgba(0,0,0,.66)</td><td>Text over media</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Contrast, verified</h3>
+    <div class="tw">
+      <table>
+        <thead><tr><th>Pairing</th><th>Light</th><th>Dark</th><th>Required</th></tr></thead>
+        <tbody>
+          <tr><td>text-primary on bg</td><td class="mono pass">18.9 : 1</td><td class="mono pass">16.3 : 1</td><td class="mono">4.5</td></tr>
+          <tr><td>text-secondary on bg</td><td class="mono pass">5.98 : 1</td><td class="mono pass">7.96 : 1</td><td class="mono">4.5</td></tr>
+          <tr><td>text-tertiary on bg</td><td class="mono pass">4.72 : 1</td><td class="mono pass">4.56 : 1</td><td class="mono">4.5</td></tr>
+          <tr><td>brand-strong (icon)</td><td class="mono pass">5.27 : 1</td><td class="mono pass">9.8 : 1</td><td class="mono">3.0</td></tr>
+          <tr><td>brand-ink on brand</td><td class="mono pass">10.4 : 1</td><td class="mono pass">10.4 : 1</td><td class="mono">4.5</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Compare with the current build: <span class="mono fail">2.65</span>, <span class="mono fail">2.69</span>, <span class="mono fail">1.99</span>.</p>
+
+    <h3>Type, spacing, radius</h3>
+    <div class="tw">
+      <table>
+        <thead><tr><th>Type role</th><th>Size / line</th><th>Weight</th><th>Used for</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">title</td><td class="mono">24 / 30</td><td class="mono">700</td><td>Screen title</td></tr>
+          <tr><td class="mono">name</td><td class="mono">15 / 20</td><td class="mono">650</td><td>Author</td></tr>
+          <tr><td class="mono">body</td><td class="mono">15 / 21</td><td class="mono">400</td><td>Post copy</td></tr>
+          <tr><td class="mono">label</td><td class="mono">13.5 / 18</td><td class="mono">600</td><td>Counts</td></tr>
+          <tr><td class="mono">meta</td><td class="mono">12.5 / 16</td><td class="mono">400</td><td>Timestamps</td></tr>
+          <tr><td class="mono">micro</td><td class="mono">10.5 / 14</td><td class="mono">600</td><td>Tab labels</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>Spacing</strong> — a single 4 pt scale, <span class="mono">4 · 8 · 12 · 16 · 20 · 24 · 32</span>. The two competing scales collapse into this one; <span class="mono">18</span> disappears entirely. <strong>Radius</strong> — <span class="mono">12</span> media, <span class="mono">14</span> story cards, <span class="mono">21</span> composer pill, full for avatars. <strong>Targets</strong> — nothing tappable below <span class="mono">44 × 44</span>.</p>
+  </section>
+
+  <!-- ===================== 6. THE SCREEN ===================== -->
+  <section>
+    <h2><span class="num">06 — DESIGN</span>Redesigned Home</h2>
+    <p>Both themes at true size, 390 × 844. Real content carried over from the existing screen. The feed scrolls inside each frame.</p>
+  </section>
+</div>
+
+<div class="stage">
+  <div class="stage-inner">
+
+    <!-- ============ LIGHT ============ -->
+    <div class="phone-col">
+      <div class="phone-label">Light</div>
+      <div class="ph ph--light">
+        <div class="st">
+          <div>9:41</div>
+          <div class="st-r">
+            <svg width="18" height="12" viewBox="0 0 18 12"><g fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></g></svg>
+            <svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 10.6 5.6 8.1a3.4 3.4 0 0 1 4.8 0zM3.3 5.8a6.7 6.7 0 0 1 9.4 0l1.5-1.6a8.9 8.9 0 0 0-12.4 0z" fill="currentColor"/></svg>
+            <svg width="25" height="12" viewBox="0 0 25 12"><rect x="0.5" y="0.5" width="21" height="11" rx="3" fill="none" stroke="currentColor" stroke-opacity=".4"/><rect x="2" y="2" width="18" height="8" rx="1.6" fill="currentColor"/><path d="M23 4v4a2 2 0 0 0 0-4z" fill="currentColor" fill-opacity=".4"/></svg>
+          </div>
+        </div>
+
+        <div class="hd">
+          <h1>Community</h1>
+          <div class="tap"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-search"/></svg></div>
+        </div>
+
+        <div class="bd">
+          <div class="cmp">
+            <div class="av ph-f" style="width:32px;height:32px"></div>
+            <div class="cmp-field">
+              <span>Share something with the community</span>
+              <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-image"/></svg></span>
+            </div>
+          </div>
+
+          <div class="rail">
+            <div class="story story-add">
+              <div class="plus"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><use href="#i-plus"/></svg></div>
+              <span>Your story</span>
+            </div>
+            <div class="story"><div class="story-img ph-a"></div><div class="story-scrim"></div><div class="story-av ph-f"></div><div class="story-name">Zack</div></div>
+            <div class="story"><div class="story-img ph-c"></div><div class="story-scrim"></div><div class="story-av ph-g"></div><div class="story-name">Allis</div></div>
+            <div class="story"><div class="story-img ph-d"></div><div class="story-scrim"></div><div class="story-av seen ph-h"></div><div class="story-name">Williams</div></div>
+            <div class="story"><div class="story-img ph-e"></div><div class="story-scrim"></div><div class="story-av seen ph-f"></div><div class="story-name">Marcus</div></div>
+          </div>
+
+          <div class="divider"></div>
+
+          <!-- post 1 -->
+          <article class="post">
+            <div class="post-hd">
+              <div class="av ph-f"></div>
+              <div class="post-id"><div class="nm">William Jackson</div><div class="mt">2h ago</div></div>
+              <div class="tap"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><use href="#i-more"/></svg></div>
+            </div>
+            <div class="cap">Just tried out the new collection from Busshead — the quality is amazing and delivery was super fast<span class="more">… more</span></div>
+            <div class="media">
+              <div class="ph-a" style="height:300px"></div>
+              <div class="pill">1 / 3</div>
+            </div>
+            <div class="acts">
+              <div class="act on"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><use href="#i-up"/></svg><span class="n">8</span></div>
+              <div class="act"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><use href="#i-down"/></svg><span class="n">8</span></div>
+              <div class="act"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><use href="#i-comment"/></svg><span class="n">12</span></div>
+              <div class="act spacer"></div>
+              <div class="act"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><use href="#i-save"/></svg></div>
+            </div>
+          </article>
+
+          <!-- post 2 -->
+          <article class="post">
+            <div class="post-hd">
+              <div class="av ph-f"></div>
+              <div class="post-id"><div class="nm">William Jackson</div><div class="mt">2h ago</div></div>
+              <div class="tap"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><use href="#i-more"/></svg></div>
+            </div>
+            <div class="cap">Just grabbed this gorgeous new outfit from Bussead 👗 — the fabric feels amazing and the fit is perfect<span class="more">… more</span></div>
+            <div class="media">
+              <div class="ph-b" style="height:300px"></div>
+              <div class="playbtn"><i><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><use href="#i-play"/></svg></i></div>
+            </div>
+            <div class="acts">
+              <div class="act"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><use href="#i-up"/></svg><span class="n">8</span></div>
+              <div class="act"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><use href="#i-down"/></svg><span class="n">8</span></div>
+              <div class="act"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><use href="#i-comment"/></svg><span class="n">12</span></div>
+              <div class="act spacer"></div>
+              <div class="act on"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><use href="#i-save"/></svg></div>
+            </div>
+          </article>
+
+          <!-- post 3 — text only -->
+          <article class="post">
+            <div class="post-hd">
+              <div class="av ph-g"></div>
+              <div class="post-id"><div class="nm">Amara Osei</div><div class="mt">4h ago</div></div>
+              <div class="tap"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><use href="#i-more"/></svg></div>
+            </div>
+            <div class="cap">Has anyone ordered the winter drop yet? Trying to work out if I should size up before it sells out again<span class="more">… more</span></div>
+            <div class="acts">
+              <div class="act"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><use href="#i-up"/></svg><span class="n">8</span></div>
+              <div class="act"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><use href="#i-down"/></svg><span class="n">2</span></div>
+              <div class="act"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><use href="#i-comment"/></svg><span class="n">4</span></div>
+              <div class="act spacer"></div>
+              <div class="act"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><use href="#i-save"/></svg></div>
+            </div>
+          </article>
+        </div>
+
+        <nav class="tb">
+          <div class="tab on"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><use href="#i-home"/></svg><span>Home</span></div>
+          <div class="tab"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><use href="#i-buzz"/></svg><span>Buzzins</span></div>
+          <div class="tab" style="flex:none;width:78px"><div class="fab"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><use href="#i-plus"/></svg></div></div>
+          <div class="tab"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><use href="#i-save"/></svg><span>Saved</span></div>
+          <div class="tab"><div class="tab-av ph-f"></div><span>Buss It</span></div>
+          <div class="homebar"></div>
+        </nav>
+      </div>
+    </div>
+
+    <!-- ============ DARK ============ -->
+    <div class="phone-col">
+      <div class="phone-label">Dark</div>
+      <div class="ph ph--dark">
+        <div class="st">
+          <div>9:41</div>
+          <div class="st-r">
+            <svg width="18" height="12" viewBox="0 0 18 12"><g fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></g></svg>
+            <svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 10.6 5.6 8.1a3.4 3.4 0 0 1 4.8 0zM3.3 5.8a6.7 6.7 0 0 1 9.4 0l1.5-1.6a8.9 8.9 0 0 0-12.4 0z" fill="currentColor"/></svg>
+            <svg width="25" height="12" viewBox="0 0 25 12"><rect x="0.5" y="0.5" width="21" height="11" rx="3" fill="none" stroke="currentColor" stroke-opacity=".4"/><rect x="2" y="2" width="18" height="8" rx="1.6" fill="currentColor"/><path d="M23 4v4a2 2 0 0 0 0-4z" fill="currentColor" fill-opacity=".4"/></svg>
+          </div>
+        </div>
+
+        <div class="hd">
+          <h1>Community</h1>
+          <div class="tap"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-search"/></svg></div>
+        </div>
+
+        <div class="bd">
+          <div class="cmp">
+            <div class="av ph-f" style="width:32px;height:32px"></div>
+            <div class="cmp-field">
+              <span>Share something with the community</span>
+              <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-image"/></svg></span>
+            </div>
+          </div>
+
+          <div class="rail">
+            <div class="story story-add">
+              <div class="plus"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><use href="#i-plus"/></svg></div>
+              <span>Your story</span>
+            </div>
+            <div class="story"><div class="story-img ph-a"></div><div class="story-scrim"></div><div class="story-av ph-f"></div><div class="story-name">Zack</div></div>
+            <div class="story"><div class="story-img ph-c"></div><div class="story-scrim"></div><div class="story-av ph-g"></div><div class="story-name">Allis</div></div>
+            <div class="story"><div class="story-img ph-d"></div><div class="story-scrim"></div><div class="story-av seen ph-h"></div><div class="story-name">Williams</div></div>
+            <div class="story"><div class="story-img ph-e"></div><div class="story-scrim"></div><div class="story-av seen ph-f"></div><div class="story-name">Marcus</div></div>
+          </div>
+
+          <div class="divider"></div>
+
+          <article class="post">
+            <div class="post-hd">
+              <div class="av ph-f"></div>
+              <div class="post-id"><div class="nm">William Jackson</div><div class="mt">2h ago</div></div>
+              <div class="tap"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><use href="#i-more"/></svg></div>
+            </div>
+            <div class="cap">Just tried out the new collection from Busshead — the quality is amazing and delivery was super fast<span class="more">… more</span></div>
+            <div class="media">
+              <div class="ph-a" style="height:300px"></div>
+              <div class="pill">1 / 3</div>
+            </div>
+            <div class="acts">
+              <div class="act on"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><use href="#i-up"/></svg><span class="n">8</span></div>
+              <div class="act"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><use href="#i-down"/></svg><span class="n">8</span></div>
+              <div class="act"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><use href="#i-comment"/></svg><span class="n">12</span></div>
+              <div class="act spacer"></div>
+              <div class="act"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><use href="#i-save"/></svg></div>
+            </div>
+          </article>
+
+          <article class="post">
+            <div class="post-hd">
+              <div class="av ph-f"></div>
+              <div class="post-id"><div class="nm">William Jackson</div><div class="mt">2h ago</div></div>
+              <div class="tap"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><use href="#i-more"/></svg></div>
+            </div>
+            <div class="cap">Just grabbed this gorgeous new outfit from Bussead 👗 — the fabric feels amazing and the fit is perfect<span class="more">… more</span></div>
+            <div class="media">
+              <div class="ph-b" style="height:300px"></div>
+              <div class="playbtn"><i><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><use href="#i-play"/></svg></i></div>
+            </div>
+            <div class="acts">
+              <div class="act"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><use href="#i-up"/></svg><span class="n">8</span></div>
+              <div class="act"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><use href="#i-down"/></svg><span class="n">8</span></div>
+              <div class="act"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><use href="#i-comment"/></svg><span class="n">12</span></div>
+              <div class="act spacer"></div>
+              <div class="act on"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><use href="#i-save"/></svg></div>
+            </div>
+          </article>
+
+          <article class="post">
+            <div class="post-hd">
+              <div class="av ph-g"></div>
+              <div class="post-id"><div class="nm">Amara Osei</div><div class="mt">4h ago</div></div>
+              <div class="tap"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><use href="#i-more"/></svg></div>
+            </div>
+            <div class="cap">Has anyone ordered the winter drop yet? Trying to work out if I should size up before it sells out again<span class="more">… more</span></div>
+            <div class="acts">
+              <div class="act"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><use href="#i-up"/></svg><span class="n">8</span></div>
+              <div class="act"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><use href="#i-down"/></svg><span class="n">2</span></div>
+              <div class="act"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><use href="#i-comment"/></svg><span class="n">4</span></div>
+              <div class="act spacer"></div>
+              <div class="act"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><use href="#i-save"/></svg></div>
+            </div>
+          </article>
+        </div>
+
+        <nav class="tb">
+          <div class="tab on"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><use href="#i-home"/></svg><span>Home</span></div>
+          <div class="tab"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><use href="#i-buzz"/></svg><span>Buzzins</span></div>
+          <div class="tab" style="flex:none;width:78px"><div class="fab"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><use href="#i-plus"/></svg></div></div>
+          <div class="tab"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><use href="#i-save"/></svg><span>Saved</span></div>
+          <div class="tab"><div class="tab-av ph-f"></div><span>Buss It</span></div>
+          <div class="homebar"></div>
+        </nav>
+      </div>
+    </div>
+
+  </div>
+  <p class="caption">Photography is represented by tonal blocks — the layout, type, spacing and states are exact. Post 1 shows an active like; post 2 an active save.</p>
+</div>
+
+<div class="wrap">
+
+  <!-- ===================== 7. RATIONALE ===================== -->
+  <section>
+    <h2><span class="num">07 — RATIONALE</span>Why each change</h2>
+
+    <div class="tw">
+      <table>
+        <thead><tr><th>Change</th><th>Problem it solves</th></tr></thead>
+        <tbody>
+          <tr><td><strong>One action row per post.</strong> Icon + count paired, like / dislike / comment left, save right.</td><td>Kills the duplication and the ambiguity about what's tappable. Recovers ~40 px per post — about one extra post per two screens.</td></tr>
+          <tr><td><strong>Every action is a 44 px target</strong> with a 22 px glyph inside a pill hit area.</td><td>Meets HIG. The 6 px overlap becomes impossible because targets are laid out with flex <code>gap</code>, not absolute x.</td></tr>
+          <tr><td><strong>Caption moves above the media.</strong></td><td>Text-only and image posts now share one structure, so the feed has a single rhythm. It also lets the words frame the product rather than explain it after the fact — the pattern LinkedIn and Facebook both use.</td></tr>
+          <tr><td><strong>Two-line clamp with an inline "… more"</strong> on every post.</td><td>Ends the 2-line vs 7-line inconsistency and stops copy being severed by the tab bar.</td></tr>
+          <tr><td><strong>Posts sit on the page</strong>, separated by hairlines, with no card surface.</td><td>Removes three levels of redundant nesting and the card-inside-card look. Fewer boxes, more whitespace, without adding shadows or gradients.</td></tr>
+          <tr><td><strong>Story cards rebuilt to one anatomy</strong> — 96 × 132, avatar top-left, name bottom-left over a scrim.</td><td>"Add" and "view" no longer use different layouts. The scrim makes names readable on any photo. The rail is edge-to-edge so the fifth card <em>peeks</em> by design instead of being severed.</td></tr>
+          <tr><td><strong>"Your story" is a sunken card, not a photo card.</strong></td><td>Creating and consuming are different acts and shouldn't look identical.</td></tr>
+          <tr><td><strong>Unwatched stories get a yellow ring; watched get neutral.</strong></td><td>Gives "new" a visual home — one of yellow's three earned jobs — and restores a signal the old rail didn't carry at all.</td></tr>
+          <tr><td><strong>Yellow withdrawn from the carousel pill</strong>, which becomes a neutral scrim pill.</td><td>A passive counter was competing with the FAB for attention. Brand colour now only marks things you can act on.</td></tr>
+          <tr><td><strong>Active states fill the glyph and tint it</strong> <span class="mono">#8A6600</span> / <span class="mono">#F5CE5B</span>.</td><td>Fixes the 2 : 1 green that was doing this job, and stops state depending on colour alone.</td></tr>
+          <tr><td><strong>Composer reads "Share something with the community"</strong> in tertiary ink with a photo affordance.</td><td>"What's on your minds?" is ungrammatical and, in a search-shaped grey field, reads as a search box. The new copy names the action.</td></tr>
+          <tr><td><strong>Single icon family</strong>; the illustrated tab character becomes the user's avatar with an ink ring when active.</td><td>One visual language across the bar, and the profile tab becomes personal rather than generic.</td></tr>
+          <tr><td><strong>Semantic tokens, no baked alpha, one 4 pt scale.</strong></td><td>The structural fix. Light mode stops being a broken copy of dark, components can be built once, and both themes are AA by construction.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout flag">
+      <strong>One content substitution, flagged.</strong> Post 3's body in the current file is a raw image-generation prompt, not a post. I replaced it with a plausible message in the same voice — <em>"Has anyone ordered the winter drop yet?…"</em> — because a text-only post is needed to prove the layout holds without media. Swap in real copy before this goes anywhere near production.
+    </div>
+  </section>
+
+  <!-- ===================== 8. OPEN QUESTIONS ===================== -->
+  <section>
+    <h2><span class="num">08 — DECIDE</span>Before I move on</h2>
+
+    <p>Four things I need from you. The first two change the design; the last two only change how far it reaches.</p>
+
+    <ul>
+      <li><strong>Dislike — keep it?</strong> I've kept it, because it exists in the shipped app and your rules say don't remove features without a clear UX reason. But you listed the actions as "like, comment, save" and omitted it. A public downvote on someone's outfit photo is a different social contract from a downvote on a forum post, and it tends to suppress posting in exactly the communities that need volume. <em>My recommendation: drop it, or make it private.</em> Your call — say the word and I'll re-cut the action row.</li>
+      <li><strong>Is "Buss It" the profile tab?</strong> I've drawn it as the user's avatar based on the illustrated character in the current design. If it's something else, tell me what and I'll pick the right glyph.</li>
+      <li><strong>Media aspect ratio.</strong> I've capped at roughly 4:5. If real posts are mostly square or landscape, I'll set the ratio rule to match rather than letterbox.</li>
+      <li><strong>Next screens.</strong> Once you approve this, the natural order is Post Detail → Comments → Post Creation, since those inherit the post component and the action row directly. There are 15 flows in the Old Design section; I'd do them in dependency order rather than file order.</li>
+    </ul>
+
+    <p style="color:var(--ink-3);font-size:14px;margin-top:28px;border-top:1px solid var(--rule);padding-top:18px;">Nothing has been written to Figma. This is a proposal only — awaiting your approval before any other screen.</p>
+  </section>
+
+</div>
+</div>
