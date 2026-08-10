@@ -2,9 +2,13 @@
  *
  * Grid of saved posts, in the Instagram shape.
  *
- * Unsaving is the destructive act here and it is one tap from a grid of
- * thumbnails, so it is undoable rather than confirmed: a dialog for every
- * removal would be heavier than the action deserves.
+ * Tapping a cell opens the post, and unsaving happens there, the way it does
+ * on Instagram. The grid itself carries no remove control: the earlier one was
+ * revealed on :hover, which does not exist on a touch device, so on a phone it
+ * was unreachable and on a desktop it read as a stray glyph.
+ *
+ * Unsaving is undoable rather than confirmed. It is a private, cheap act, so a
+ * dialog per removal would weigh more than it deserves.
  */
 (function () {
   // ---- theme, shared behaviour with the other pages ----
@@ -77,11 +81,7 @@
       cell.className = 's-cell';
       cell.dataset.id = item.id;
       cell.setAttribute('aria-label', 'Saved post');
-      cell.innerHTML =
-        '<img src="' + item.img + '" alt="">' + badge(item.kind) +
-        '<span class="s-remove" role="button" tabindex="0" aria-label="Remove from saved">' +
-          '<svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><use href="#i-save"/></svg>' +
-        '</span>';
+      cell.innerHTML = '<img src="' + item.img + '" alt="">' + badge(item.kind);
       grid.appendChild(cell);
     });
   }
@@ -94,23 +94,36 @@
     toastTimer = setTimeout(function () { toast.classList.remove('on'); }, 4000);
   }
 
+  var CAPTIONS = {
+    carousel: 'Just tried out the new collection from Busshead. The quality is amazing and delivery was super fast.',
+    video: 'Stock check on the minis. These move fastest on a Friday.',
+    photo: 'Fresh in this week. Ask me anything about the collection.'
+  };
+
   grid.addEventListener('click', function (e) {
     var cell = e.target.closest('.s-cell');
     if (!cell) return;
     var id = parseInt(cell.dataset.id, 10);
     var item = saved.filter(function (s) { return s.id === id; })[0];
-    if (!item) return;
+    if (!item || !window.BussitPostView) return;
 
-    if (e.target.closest('.s-remove')) {
-      item.removed = true;
-      lastRemoved = item;
-      renderGrid();
-      showToast('Removed from Saved');
-      return;
-    }
-    // tapping the thumbnail itself would open the post; the detail view lives
-    // on the feed page, so this returns there rather than faking a route
-    location.href = 'community.html';
+    window.BussitPostView.open({
+      media: item.kind === 'carousel' ? [item.img, 'assets/post2.png'] : [item.img],
+      avatar: 'assets/avatar1.png',
+      name: 'William Jackson',
+      meta: '2h ago',
+      body: CAPTIONS[item.kind] || CAPTIONS.photo,
+      saved: true,
+      counts: { like: 8, dislike: 2, comment: 12 },
+      onSave: function (isSaved) {
+        if (isSaved) return;
+        item.removed = true;
+        lastRemoved = item;
+        renderGrid();
+        window.BussitPostView.close();
+        showToast('Removed from Saved');
+      }
+    });
   });
 
   undoBtn.addEventListener('click', function () {

@@ -969,36 +969,27 @@ body {
    mechanics from the profile page rather than a parallel set.
    ============================================================ */
 
-.saved-page .scroll { margin-top: 0; }
+.saved-page .scroll { margin-top: 0; padding-bottom: 132px; }
 
 .s-head { padding: 6px 16px 0; }
 .s-head .row { display: flex; align-items: center; justify-content: space-between; }
 .s-head h1 { margin: 0; font-size: 27px; font-weight: 800; letter-spacing: -.035em; line-height: 1.06; }
 .s-head .bar { width: 40px; height: 4px; background: var(--brand); margin-top: 8px; border-radius: 1px; }
-.s-sub { font-size: 13px; color: var(--text-tertiary); margin-top: 10px; }
+.s-sub { font-size: 13px; color: var(--text-tertiary); margin: 10px 0 14px; }
 
 /* saved posts: square 3-up */
-.s-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; padding: 3px 0 0; }
+.s-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; }
 .s-cell {
   position: relative; aspect-ratio: 1 / 1; padding: 0; border: none; cursor: pointer;
   overflow: hidden; background: var(--surface-sunken);
+  -webkit-tap-highlight-color: transparent;
 }
+.s-cell:active img { opacity: .78; }
 .s-cell img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .s-badge {
   position: absolute; top: 6px; right: 6px; color: #fff;
   filter: drop-shadow(0 1px 3px rgba(0,0,0,.55));
 }
-/* unsaving from the grid needs a real target, not a 20px glyph */
-.s-remove {
-  position: absolute; left: 0; right: 0; bottom: 0; height: 44px; border: none; cursor: pointer;
-  background: linear-gradient(to top, rgba(0,0,0,.62), rgba(0,0,0,0));
-  display: flex; align-items: flex-end; justify-content: flex-end; padding: 0 6px 6px;
-  color: #fff; opacity: 0; transition: opacity .15s;
-}
-.s-cell:hover .s-remove, .s-cell:focus-within .s-remove { opacity: 1; }
-.s-cell.unsaved img { opacity: .32; }
-.s-cell.unsaved .s-remove { opacity: 1; }
-
 /* empty */
 .s-empty { padding: 72px 36px; text-align: center; }
 .s-empty .ring {

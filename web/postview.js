@@ -26,7 +26,7 @@
   };
   if (!el.panel) return;
 
-  var state = { post: null, media: [], i: 0 };
+  var state = { post: null, data: null, media: [], i: 0 };
 
   function mediaFor(post) {
     var declared = post.getAttribute('data-media');
@@ -88,8 +88,37 @@
     target._source = src;
   }
 
+  // data form: { media[], avatar, name, meta, body, saved, counts:{}, onSave }
+  function openData(data) {
+    state.post = null;
+    state.data = data;
+    state.media = data.media || [];
+    state.i = 0;
+
+    if (data.avatar) el.avatar.src = data.avatar;
+    el.name.textContent = data.name || '';
+    el.meta.textContent = data.meta || '';
+    el.body.textContent = data.body || '';
+
+    el.panel.classList.remove('expanded');
+    el.actions.forEach(function (a) {
+      var kind = a.dataset.pv;
+      var n = a.querySelector('.n');
+      if (n) n.textContent = (data.counts && data.counts[kind] != null) ? data.counts[kind] : '';
+      a.classList.toggle('on', kind === 'save' ? !!data.saved : false);
+      a._source = null;
+    });
+
+    show(0);
+    var shell = el.panel.closest('.phone');
+    if (shell) { shell.scrollTop = 0; shell.classList.add('pv-open'); }
+    el.panel.classList.add('open');
+    el.panel.setAttribute('aria-hidden', 'false');
+  }
+
   function open(post) {
     state.post = post;
+    state.data = null;
     state.media = mediaFor(post);
     state.i = 0;
 
@@ -144,7 +173,12 @@
         if (a._source) a._source.click();          // hands off to the comments panel
         return;
       }
-      if (!a._source) return;
+      if (!a._source) {
+        if (!state.data) return;
+        var on = a.classList.toggle('on');
+        if (a.dataset.pv === 'save' && state.data.onSave) state.data.onSave(on);
+        return;
+      }
       a._source.click();
       el.actions.forEach(function (other) {
         var kind = other.dataset.pv;
@@ -159,6 +193,8 @@
     else if (e.key === 'ArrowLeft') show(state.i - 1);
     else if (e.key === 'ArrowRight') show(state.i + 1);
   });
+
+  window.BussitPostView = { open: openData, close: close };
 
   // Tapping a post's media opens it.
   document.querySelectorAll('.post').forEach(function (post) {
