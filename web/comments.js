@@ -125,6 +125,8 @@
     return wrap;
   }
 
+  var VISIBLE_REPLIES = 3;   // beyond this a thread collapses, so long threads stay scannable
+
   function render() {
     el.list.innerHTML = '';
 
@@ -141,27 +143,34 @@
     }
 
     state.list.forEach(function (c) {
-      el.list.appendChild(commentNode(c, false));
+      // Each thread is its own container so the connecting line has something
+      // to hang off, and so a reply can never escape its parent.
+      var thread = document.createElement('div');
+      thread.className = 'c-thread' + (c.replies.length ? ' threaded' : '');
+      thread.appendChild(commentNode(c, false));
 
-      if (!c.replies.length) return;
-      var open = state.expanded[c.id];
+      if (c.replies.length) {
+        var showAll = state.expanded[c.id];
+        var shown = showAll ? c.replies : c.replies.slice(0, VISIBLE_REPLIES);
+        shown.forEach(function (r) { thread.appendChild(commentNode(r, true, c.id)); });
 
-      if (!open) {
-        var toggle = document.createElement('button');
-        toggle.className = 'c-thread-toggle';
-        toggle.textContent = 'View ' + c.replies.length + (c.replies.length === 1 ? ' reply' : ' replies');
-        toggle.addEventListener('click', function () { state.expanded[c.id] = true; render(); });
-        el.list.appendChild(toggle);
-        return;
+        var hidden = c.replies.length - shown.length;
+        if (hidden > 0) {
+          var more = document.createElement('button');
+          more.className = 'c-thread-toggle';
+          more.textContent = 'View ' + hidden + (hidden === 1 ? ' more reply' : ' more replies');
+          more.addEventListener('click', function () { state.expanded[c.id] = true; render(); });
+          thread.appendChild(more);
+        } else if (showAll && c.replies.length > VISIBLE_REPLIES) {
+          var fewer = document.createElement('button');
+          fewer.className = 'c-thread-toggle';
+          fewer.textContent = 'Show fewer replies';
+          fewer.addEventListener('click', function () { state.expanded[c.id] = false; render(); });
+          thread.appendChild(fewer);
+        }
       }
 
-      c.replies.forEach(function (r) { el.list.appendChild(commentNode(r, true, c.id)); });
-
-      var hide = document.createElement('button');
-      hide.className = 'c-thread-toggle';
-      hide.textContent = 'Hide replies';
-      hide.addEventListener('click', function () { state.expanded[c.id] = false; render(); });
-      el.list.appendChild(hide);
+      el.list.appendChild(thread);
     });
 
     el.count.textContent = total();
@@ -196,6 +205,8 @@
     el.ctxBody.textContent = body ? body.textContent : '';
 
     render();
+    var shell = el.panel.closest('.phone');
+    if (shell) shell.scrollTop = 0;
     el.panel.classList.add('open');
     el.panel.setAttribute('aria-hidden', 'false');
   }
@@ -264,7 +275,7 @@
       if (state.replyTo.mention) entry.body = '@' + state.replyTo.name + ' ' + entry.body;
       delete entry.replies;
       parent.replies.push(entry);
-      state.expanded[parent.id] = true;
+      state.expanded[parent.id] = true;   // keep a freshly posted reply in view
     } else {
       state.list.push(entry);
     }
@@ -273,8 +284,14 @@
     autoGrow(); syncSend(); setReplying(null);
     render(); syncPostCount();
 
+    // Scroll the comment list itself. scrollIntoView walks up and will also
+    // scroll .phone, which is overflow:hidden -- the shell then sits offscreen
+    // with no way for a user to bring it back.
     var last = el.list.querySelector('[data-id="' + entry.id + '"]');
-    if (last) last.scrollIntoView({ block: 'center' });
+    if (last) {
+      var offset = last.getBoundingClientRect().top - el.scroll.getBoundingClientRect().top;
+      el.scroll.scrollTop += offset - (el.scroll.clientHeight - last.offsetHeight) / 2;
+    }
   });
 
   // ---- delegated actions on the list ----

@@ -709,10 +709,26 @@ body {
 
 .c-list { padding: 4px 0 8px; }
 
+/* A thread owns the connector line, so replies read as belonging to the
+   comment above them rather than floating in the list. */
+.c-thread { position: relative; }
+.c-thread.threaded::before {
+  content: ""; position: absolute; left: 33px; top: 60px; bottom: 16px; width: 2px;
+  background: var(--border-subtle); border-radius: 1px;
+}
+
 .comment { display: flex; gap: 10px; padding: 12px 16px 4px; }
-.comment.reply { padding-left: 62px; }
 .comment .c-av { width: 36px; height: 36px; border-radius: 50%; overflow: hidden; flex: none; background: var(--surface-sunken); }
-.comment.reply .c-av { width: 30px; height: 30px; margin-left: -46px; }
+
+/* Replies sit inline under the parent, indented to clear the connector. */
+.comment.reply { position: relative; padding-left: 62px; padding-top: 10px; }
+.comment.reply .c-av { width: 30px; height: 30px; }
+.comment.reply::before {
+  content: ""; position: absolute; left: 33px; top: 24px; width: 29px; height: 2px;
+  background: var(--border-subtle); border-radius: 1px;
+}
+.comment.reply .c-name { font-size: 13.5px; }
+.comment.reply .c-body { font-size: 14.5px; line-height: 20px; }
 .comment .c-av img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .c-main { flex: 1; min-width: 0; }
 
@@ -746,10 +762,10 @@ body {
 
 .c-thread-toggle {
   border: none; background: none; cursor: pointer; font-family: inherit;
-  margin: 0 0 4px 62px; height: 44px; padding: 0 10px 0 0; display: inline-flex; align-items: center; gap: 10px;
-  font-size: 13px; font-weight: 700; color: var(--text-secondary);
+  margin: 0 0 4px 62px; height: 44px; padding: 0 10px; display: inline-flex; align-items: center;
+  font-size: 13px; font-weight: 700; color: var(--text-secondary); border-radius: 22px;
 }
-.c-thread-toggle::before { content: ""; width: 26px; height: 1px; background: var(--border-subtle); }
+.c-thread-toggle:active { background: var(--surface-sunken); }
 
 /* empty state */
 .c-empty { padding: 64px 32px; text-align: center; }
