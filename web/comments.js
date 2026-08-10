@@ -101,6 +101,7 @@
     var wrap = document.createElement('div');
     wrap.className = 'comment' + (isReply ? ' reply' : '');
     wrap.dataset.id = c.id;
+    wrap.dataset.profile = c.own ? 'profile.html' : 'user.html';
     if (parentId) wrap.dataset.parent = parentId;
 
     var chips =

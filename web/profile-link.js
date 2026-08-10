@@ -3,9 +3,10 @@
  * Delegated from the document because comments and the post view render their
  * people after load, so per-element wiring would miss everything built later.
  *
- * Prototype limit: there is one profile page, so every person resolves to it.
- * Real routing would carry a handle, which is why the target is built from a
- * data attribute rather than hardcoded at each call site.
+ * Someone else opens user.html; you open your own profile.html. Ownership is
+ * declared per element via data-profile, so real routing is a data change.
+ *
+ * Prototype limit: there is one page per case, not one per person.
  */
 (function () {
   var PEOPLE = [
@@ -17,7 +18,7 @@
 
   function target(el) {
     var owner = el.closest('[data-profile]');
-    return (owner && owner.getAttribute('data-profile')) || 'profile.html';
+    return (owner && owner.getAttribute('data-profile')) || 'user.html';
   }
 
   function go(el) { location.href = target(el); }

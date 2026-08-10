@@ -37,7 +37,6 @@
 
 
   var grid = document.getElementById('savedGrid');
-  var sub = document.getElementById('savedSub');
   var toast = document.getElementById('savedToast');
   var toastText = document.getElementById('toastText');
   var undoBtn = document.getElementById('undoBtn');
@@ -59,9 +58,6 @@
 
   function renderGrid() {
     var items = live();
-    sub.textContent = items.length
-      ? items.length + (items.length === 1 ? ' saved post' : ' saved posts') + ' · only you can see these'
-      : 'Only you can see what you save';
 
     if (!items.length) {
       grid.className = '';
