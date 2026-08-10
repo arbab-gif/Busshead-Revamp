@@ -1,6 +1,15 @@
+# Dependencies / build output
 node_modules/
 dist/
 .vite/
-*.log
+
+# macOS / Windows
 .DS_Store
 Thumbs.db
+
+# Local tool state
+.claude/settings.local.json
+
+# Scratch
+*.tmp
+*.log
