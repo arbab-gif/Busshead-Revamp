@@ -971,10 +971,11 @@ body {
 
 .saved-page .scroll { margin-top: 0; padding-bottom: 132px; }
 
-.s-head { padding: 6px 16px 14px; }
-.s-head .row { display: flex; align-items: center; justify-content: space-between; }
+.s-head { padding: 6px 16px 16px; }
+.s-head .row { display: flex; align-items: baseline; gap: 9px; }
 .s-head h1 { margin: 0; font-size: 27px; font-weight: 800; letter-spacing: -.035em; line-height: 1.06; }
-.s-head .bar { width: 40px; height: 4px; background: var(--brand); margin-top: 8px; border-radius: 1px; }
+/* count beside the title, matching the Comments header */
+.s-count { font-size: 15px; font-weight: 600; color: var(--text-tertiary); font-variant-numeric: tabular-nums; }
 
 /* saved posts: square 3-up */
 .s-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; }

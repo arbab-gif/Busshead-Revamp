@@ -37,6 +37,7 @@
 
 
   var grid = document.getElementById('savedGrid');
+  var count = document.getElementById('savedCount');
   var toast = document.getElementById('savedToast');
   var toastText = document.getElementById('toastText');
   var undoBtn = document.getElementById('undoBtn');
@@ -58,6 +59,7 @@
 
   function renderGrid() {
     var items = live();
+    count.textContent = items.length;
 
     if (!items.length) {
       grid.className = '';
