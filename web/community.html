@@ -361,8 +361,94 @@
     </button>
   </div>
 
+
+  <!-- ==================== COMMENTS ==================== -->
+  <section class="comments" id="comments" aria-hidden="true" aria-label="Comments">
+    <header class="c-bar">
+      <button class="icon-btn" id="cBack" aria-label="Back to feed">
+        <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <span class="c-title">Comments</span>
+      <span class="c-count" id="cCount">0</span>
+    </header>
+
+    <div class="c-scroll" id="cScroll">
+      <div class="c-context" id="cContext">
+        <img src="assets/post1.png" alt="" id="cCtxImg" />
+        <span class="t">
+          <span class="n" id="cCtxName">William Jackson</span>
+          <span class="s" id="cCtxBody"></span>
+        </span>
+      </div>
+      <div class="c-list" id="cList"></div>
+    </div>
+
+    <div class="c-compose">
+      <div class="c-replying" id="cReplying">
+        Replying to <b id="cReplyTo"></b>
+        <button id="cReplyCancel" aria-label="Cancel reply">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div class="c-row">
+        <span class="c-av"><img src="assets/avatar1.png" alt="" /></span>
+        <textarea class="c-field" id="cField" rows="1" placeholder="Share your thoughts..."></textarea>
+        <button class="c-send" id="cSend" disabled aria-label="Post comment">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M3.4 20.4 21 12 3.4 3.6 3.4 10.2 15.6 12 3.4 13.8z"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- owner-only menu -->
+    <div class="bsheet-backdrop" id="cMenuBackdrop"></div>
+    <div class="bsheet" id="cMenu" aria-hidden="true">
+      <div class="bsheet-grab"></div>
+      <div style="padding-bottom:calc(12px + env(safe-area-inset-bottom))">
+        <button class="c-menu-item" id="cEditBtn">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10-10-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>
+          Edit comment
+        </button>
+        <button class="c-menu-item danger" id="cDeleteBtn">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13"/></svg>
+          Delete comment
+        </button>
+      </div>
+    </div>
+
+    <!-- edit -->
+    <div class="bsheet-backdrop" id="cEditBackdrop"></div>
+    <div class="bsheet" id="cEditSheet" aria-hidden="true">
+      <div class="bsheet-grab"></div>
+      <div class="bsheet-head"><h2>Edit comment</h2></div>
+      <div class="c-edit-box">
+        <textarea id="cEditField" rows="3"></textarea>
+        <div class="c-edit-actions">
+          <button class="c-btn ghost" id="cEditCancel">Cancel</button>
+          <button class="c-btn primary" id="cEditSave">Save</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- delete confirm -->
+    <div class="bsheet-backdrop" id="cDelBackdrop"></div>
+    <div class="c-dialog" id="cDelDialog" role="alertdialog" aria-modal="true" aria-labelledby="cDelTitle">
+      <div class="c-dialog-card">
+        <div class="c-dialog-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13"/></svg>
+        </div>
+        <h3 id="cDelTitle">Delete comment</h3>
+        <p id="cDelBody">This removes it for everyone. It cannot be undone.</p>
+        <div class="c-edit-actions">
+          <button class="c-btn ghost" id="cDelCancel">Cancel</button>
+          <button class="c-btn danger" id="cDelConfirm">Delete</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
 </div>
 
 <script src="community.js"></script>
+<script src="comments.js"></script>
 </body>
 </html>
