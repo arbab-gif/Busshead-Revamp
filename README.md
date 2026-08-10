@@ -17,9 +17,14 @@ Then open **http://localhost:5500**. No build step and no dependencies — `web/
 
 | URL | Screen |
 |---|---|
-| `/` | Community Home (feed) |
-| `/profile.html` | Profile |
+| `/` | Community Home — feed, stories, composer, post view, comments |
+| `/saved.html` | Saved — grid of saved posts |
+| `/profile.html` | Your own profile |
+| `/user.html` | Someone else's profile |
 | `/index.html` | Auth flow (splash → login → sign up → OTP → reset) |
+
+The post view and comments are panels on the feed page rather than routes: tap a
+post's media to open the post, and the comment action to open its thread.
 
 ---
 
@@ -42,7 +47,12 @@ Every HTML file is self-contained — open it in a browser, no server or build s
 | Path | What it is |
 |---|---|
 | `web/` | **The prototype.** Vanilla HTML/CSS/JS, no framework |
-| `web/community.css` | All tokens and component styles, shared across pages |
+| `web/community.css` | All tokens and component styles, shared across every page |
+| `web/comments.js` | Comments: one level of replies, owner-only edit and delete, like anything |
+| `web/postview.js` | Post view. Opens from a DOM post or from data via `BussitPostView.open()` |
+| `web/saved.js` | Saved grid; unsaving happens in the post view and is undoable |
+| `web/user.js` | Follow / Message and the report-and-block overflow |
+| `web/profile-link.js` | Tapping a person opens their profile; ownership decides which page |
 | `web/assets/` | Images exported from the Figma file |
 | `design-ref/` | Screenshots of the current Figma designs, for comparison |
 | `src/`, `index.html`, `vite.config.ts` | Earlier React/Vite pass at the auth flow. Superseded by `web/` |
@@ -92,6 +102,21 @@ Photo + Video toolbar.
 **Profile** — cover photo running to the top edge with the status bar over it, left-aligned avatar,
 counts as a sentence, and **Posts / Reels** tabs. Posts render as full cards; Reels as a 9:16 grid.
 
+**Comments** — one level of replies, threaded on a connector line. A reply to a reply lands on the
+same thread and prefixes `@Name` rather than nesting twice. Edit and delete render only on comments
+you own; anyone can like anything. Author and You chips, an `(edited)` marker, and a count that
+syncs back to the post's action row.
+
+**Post view** — immersive detail: full-bleed media with the status bar floating over it, carousel
+dots, a Follow toggle, an expandable caption, and an action row that mirrors the feed both ways.
+
+**Saved** — three-up square grid with carousel and video badges. Tapping a tile opens the post;
+unsaving happens there and is undoable rather than confirmed.
+
+**Profiles** — your own (`profile.html`) has Edit profile and Share; someone else's (`user.html`)
+has Follow and Message plus a Share / Report / Block overflow. Tapping any person routes to the
+right one.
+
 **Feed extras** — sponsored posts carry a reach count that opens a "Seen by" sheet; posts surfaced
 because someone you follow commented show that context plus the comment itself.
 
@@ -99,7 +124,7 @@ because someone you follow commented show that context plus the comment itself.
 
 - One action row per post (was two, and three on one post)
 - No overlapping action icons
-- Every tap target ≥ 44 × 44
+- Every tap target ≥ 44 × 44 on the screens built this pass
 - Contrast passes AA in both themes — measured 19.79 / 6.83 / 5.05 light, 18.96 / 7.08 / 4.92 dark
 - Semantic tokens with no alpha baked into hex, so light and dark are peers
 - Carousel index is a real component, not painted into the bitmap
@@ -134,4 +159,11 @@ See §10 of the spec for 1 and 2.
 
 - The media picker in the composer inserts a sample image; it is not wired to a real file input.
 - Counts, viewers and feed content are hard-coded placeholders.
+- A saved video opens as its still. The post view has no video treatment on the data path.
+- One page exists per profile case, not one per person. The target is declared via `data-profile`,
+  so real routing is a data change rather than a rewrite.
+- In the feed, `…more` overlays the end of the second line instead of clamping with an ellipsis, so
+  a word can be cut mid-glyph. `.post-body` sets `-webkit-line-clamp` but `display: flow-root`, and
+  the clamp needs `display: -webkit-box`.
+- Some tap targets in the older feed markup are still below 44 × 44.
 - Nothing has been written back to Figma.
