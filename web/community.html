@@ -276,7 +276,7 @@
       <button class="tab on"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><use href="#i-home"/></svg><span>Home</span></button>
       <button class="tab"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><use href="#i-buzz"/></svg><span>Buzzins</span></button>
       <button class="tab has-unread"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#i-bell"/></svg><span>Alerts</span></button>
-      <button class="tab"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><use href="#i-save"/></svg><span>Saved</span></button>
+      <button class="tab" onclick="location.href='saved.html'"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><use href="#i-save"/></svg><span>Saved</span></button>
     </nav>
     <div class="dock-right">
       <button class="fab" id="fab" aria-label="Create">
@@ -370,8 +370,6 @@
     <button class="pv-nav prev" id="pvPrev" aria-label="Previous photo"></button>
     <button class="pv-nav next" id="pvNext" aria-label="Next photo"></button>
 
-    <div class="pv-seg" id="pvSeg"></div>
-
     <div class="pv-top">
       <button class="pv-btn" id="pvBack" aria-label="Back to feed">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
@@ -382,6 +380,8 @@
     </div>
 
     <div class="pv-foot">
+      <div class="pv-dots" id="pvSeg"></div>
+
       <div class="pv-credit">
         <span class="avatar"><img id="pvAvatar" src="assets/avatar1.png" alt="" /></span>
         <span class="who">
@@ -495,5 +495,6 @@
 <script src="community.js"></script>
 <script src="postview.js"></script>
 <script src="comments.js"></script>
+<script src="profile-link.js"></script>
 </body>
 </html>
