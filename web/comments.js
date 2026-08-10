@@ -103,22 +103,25 @@
     wrap.dataset.id = c.id;
     if (parentId) wrap.dataset.parent = parentId;
 
-    var head =
-      '<span class="c-name">' + esc(c.name) + '</span>' +
-      (c.own ? '<span class="c-you">You</span>' : '<span class="c-role">' + esc(c.role) + '</span>') +
-      '<span class="c-dot">&middot;</span><span class="c-time">' + esc(c.time) + '</span>';
+    var chips =
+      (c.author ? '<span class="c-chip">Author</span>' : '') +
+      (c.own ? '<span class="c-chip you">You</span>' : '');
 
     wrap.innerHTML =
       '<span class="c-av"><img src="' + esc(c.avatar) + '" alt=""></span>' +
       '<div class="c-main">' +
-        '<div class="c-head">' + head + '</div>' +
-        '<div class="c-body">' + bodyHtml(c.body) +
-          (c.edited ? '<span class="c-edited">(edited)</span>' : '') + '</div>' +
+        '<div class="c-head">' +
+          '<span class="c-name">' + esc(c.name) + '</span>' + chips +
+          '<span class="c-dot">&middot;</span><span class="c-time">' + esc(c.time) + '</span>' +
+          (c.edited ? '<span class="c-edited">(edited)</span>' : '') +
+          (c.own ? '<button class="c-more" data-act="menu" aria-label="Comment options">' + icon('more', 19) + '</button>' : '') +
+        '</div>' +
+        '<div class="c-role">' + esc(c.role) + '</div>' +
+        '<div class="c-body">' + bodyHtml(c.body) + '</div>' +
         '<div class="c-tools">' +
           '<button class="c-tool like' + (c.liked ? ' on' : '') + '" data-act="like">' +
             icon('like') + '<span class="n">' + c.likes + '</span></button>' +
           '<button class="c-tool" data-act="reply">Reply</button>' +
-          (c.own ? '<button class="c-more" data-act="menu" aria-label="Comment options">' + icon('more', 20) + '</button>' : '') +
         '</div>' +
       '</div>';
 
@@ -174,7 +177,36 @@
     });
 
     el.count.textContent = total();
+    layoutThreads();
   }
+
+  // The connector runs from under the parent avatar to the centre of the last
+  // reply's avatar. Reply heights vary with their copy, so this is measured
+  // rather than guessed with a fixed offset.
+  function layoutThreads() {
+    el.list.querySelectorAll('.c-thread.threaded').forEach(function (thread) {
+      var line = thread.querySelector('.c-line');
+      if (!line) {
+        line = document.createElement('span');
+        line.className = 'c-line';
+        thread.insertBefore(line, thread.firstChild);
+      }
+      var replies = thread.querySelectorAll('.comment.reply');
+      if (!replies.length) { line.style.display = 'none'; return; }
+
+      var parentAv = thread.querySelector('.comment:not(.reply) .c-av');
+      var lastAv = replies[replies.length - 1].querySelector('.c-av');
+      var base = thread.getBoundingClientRect().top;
+      var top = parentAv.getBoundingClientRect().bottom - base + 6;
+      var end = lastAv.getBoundingClientRect().top + lastAv.offsetHeight / 2 - base;
+
+      line.style.display = '';
+      line.style.top = top + 'px';
+      line.style.height = Math.max(0, end - top) + 'px';
+    });
+  }
+
+  window.addEventListener('resize', layoutThreads);
 
   function find(id, parentId) {
     if (parentId) {
@@ -192,6 +224,11 @@
     sourceAction = action;
     state.post = postEl;
     state.list = JSON.parse(JSON.stringify(seed));
+    var postAuthor = (postEl.querySelector('.credit .name') || {}).textContent;
+    state.list.forEach(function (c) {
+      c.author = c.name === postAuthor;
+      c.replies.forEach(function (r) { r.author = r.name === postAuthor; });
+    });
     state.expanded = {};
     state.replyTo = null;
     setReplying(null);
@@ -266,7 +303,8 @@
 
     var entry = {
       id: state.nextId++, name: ME.name, role: ME.role, avatar: ME.avatar,
-      time: 'now', own: true, likes: 0, liked: false, edited: false, body: text, replies: []
+      time: 'now', own: true, likes: 0, liked: false, edited: false, body: text, replies: [],
+      author: ME.name === (el.ctxName.textContent || '')
     };
 
     if (state.replyTo) {
