@@ -104,7 +104,7 @@
     <div class="hairline"></div>
 
     <!-- POST 1 — image carousel. who → words → media → actions -->
-    <article class="post">
+    <article class="post" data-media="assets/post1.png,assets/post2.png">
       <div class="credit">
         <div class="avatar"><img src="assets/avatar1.png" alt="" /></div>
         <div class="who">
@@ -362,6 +362,50 @@
   </div>
 
 
+
+  <!-- ==================== POST VIEW ==================== -->
+  <section class="postview" id="postView" aria-hidden="true" aria-label="Post">
+    <div class="pv-stage"><img id="pvImg" src="assets/post1.png" alt="" /></div>
+
+    <button class="pv-nav prev" id="pvPrev" aria-label="Previous photo"></button>
+    <button class="pv-nav next" id="pvNext" aria-label="Next photo"></button>
+
+    <div class="pv-seg" id="pvSeg"></div>
+
+    <div class="pv-top">
+      <button class="pv-btn" id="pvBack" aria-label="Back to feed">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <button class="pv-btn" id="pvMore" aria-label="More options">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><use href="#i-more"/></svg>
+      </button>
+    </div>
+
+    <div class="pv-foot">
+      <div class="pv-credit">
+        <span class="avatar"><img id="pvAvatar" src="assets/avatar1.png" alt="" /></span>
+        <span class="who">
+          <span class="name" id="pvName">William Jackson</span>
+          <span class="meta" id="pvMeta">2h ago</span>
+        </span>
+        <button class="pv-follow" id="pvFollow">Follow</button>
+      </div>
+
+      <div class="pv-copy"><p class="pv-body" id="pvBody"></p></div>
+      <button class="pv-chev" id="pvChev" aria-label="Expand caption">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+
+      <div class="pv-actions">
+        <button class="pv-action" data-pv="like"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><use href="#i-like"/></svg><span class="n">0</span></button>
+        <button class="pv-action" data-pv="dislike"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><use href="#i-dislike"/></svg><span class="n">0</span></button>
+        <button class="pv-action" data-pv="comment"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><use href="#i-comment"/></svg><span class="n">0</span></button>
+        <span class="pv-spring"></span>
+        <button class="pv-action" data-pv="save" aria-label="Save"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><use href="#i-save"/></svg></button>
+      </div>
+    </div>
+  </section>
+
   <!-- ==================== COMMENTS ==================== -->
   <section class="comments" id="comments" aria-hidden="true" aria-label="Comments">
     <header class="c-bar">
@@ -449,6 +493,7 @@
 </div>
 
 <script src="community.js"></script>
+<script src="postview.js"></script>
 <script src="comments.js"></script>
 </body>
 </html>
