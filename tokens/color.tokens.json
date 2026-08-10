@@ -1,0 +1,100 @@
+{
+  "$schema": "https://tr.designtokens.org/format/",
+  "$description": "Busshead color system — DTCG format. Import into Figma Variables (Tokens Studio) or feed to Style Dictionary.",
+  "color": {
+    "$type": "color",
+    "gold": {
+      "50":  { "$value": "#fff9e6" },
+      "100": { "$value": "#fff0bf" },
+      "200": { "$value": "#ffe494" },
+      "300": { "$value": "#ffd666" },
+      "400": { "$value": "#f7c244" },
+      "500": { "$value": "#e5a82b", "$description": "Core brand tone" },
+      "600": { "$value": "#c78a17" },
+      "700": { "$value": "#a06b10", "$description": "Lightest gold that passes AA as body text on white" },
+      "800": { "$value": "#7a500d" },
+      "900": { "$value": "#573809" },
+      "950": { "$value": "#3a2405" }
+    },
+    "neutral": {
+      "0":    { "$value": "#ffffff" },
+      "25":   { "$value": "#fdfcfa" },
+      "50":   { "$value": "#faf8f4" },
+      "100":  { "$value": "#f3f0e9" },
+      "200":  { "$value": "#e7e2d8" },
+      "300":  { "$value": "#d3ccbe" },
+      "400":  { "$value": "#a89f8e" },
+      "500":  { "$value": "#7d7566" },
+      "600":  { "$value": "#5c554a" },
+      "700":  { "$value": "#423d35" },
+      "800":  { "$value": "#2b2823" },
+      "900":  { "$value": "#1a1815" },
+      "950":  { "$value": "#0f0e0c" },
+      "1000": { "$value": "#000000" }
+    },
+    "success": { "100": { "$value": "#d8f3e0" }, "300": { "$value": "#6dd396" }, "500": { "$value": "#1f9d55" }, "700": { "$value": "#146c3a" }, "900": { "$value": "#0b3d21" } },
+    "warning": { "100": { "$value": "#fdeccd" }, "300": { "$value": "#f4b942" }, "500": { "$value": "#d18700" }, "700": { "$value": "#8f5c00" }, "900": { "$value": "#4f3300" } },
+    "danger":  { "100": { "$value": "#fbdcdc" }, "300": { "$value": "#ef8181" }, "500": { "$value": "#d92d2d" }, "700": { "$value": "#971e1e" }, "900": { "$value": "#551111" } },
+    "info":    { "100": { "$value": "#d9e7fd" }, "300": { "$value": "#77a8f3" }, "500": { "$value": "#2563cd" }, "700": { "$value": "#17428d" }, "900": { "$value": "#0c2450" } },
+    "static": {
+      "inkOnGold": { "$value": "#2b1e04", "$description": "Text/icons on any gold fill. Never flips with theme." },
+      "white":     { "$value": "#ffffff" }
+    }
+  },
+
+  "theme": {
+    "light": {
+      "$type": "color",
+      "bg":     { "canvas": { "$value": "{color.neutral.50}" }, "surface": { "$value": "{color.neutral.0}" }, "surfaceRaised": { "$value": "{color.neutral.0}" }, "surfaceSunken": { "$value": "{color.neutral.100}" }, "inverse": { "$value": "{color.neutral.900}" }, "subtle": { "$value": "{color.neutral.100}" }, "subtleHover": { "$value": "{color.neutral.200}" }, "brand": { "$value": "{color.gold.500}" }, "brandHover": { "$value": "{color.gold.600}" }, "brandActive": { "$value": "{color.gold.700}" }, "brandSubtle": { "$value": "{color.gold.50}" } },
+      "text":   { "primary": { "$value": "{color.neutral.900}" }, "secondary": { "$value": "{color.neutral.600}" }, "tertiary": { "$value": "{color.neutral.500}" }, "disabled": { "$value": "{color.neutral.400}" }, "inverse": { "$value": "{color.neutral.0}" }, "brand": { "$value": "{color.gold.700}" }, "onBrand": { "$value": "{color.static.inkOnGold}" }, "link": { "$value": "{color.gold.700}" } },
+      "border": { "subtle": { "$value": "{color.neutral.200}" }, "default": { "$value": "{color.neutral.300}" }, "strong": { "$value": "{color.neutral.400}" }, "brand": { "$value": "{color.gold.500}" } },
+      "icon":   { "primary": { "$value": "{color.neutral.800}" }, "secondary": { "$value": "{color.neutral.500}" }, "brand": { "$value": "{color.gold.600}" }, "onBrand": { "$value": "{color.static.inkOnGold}" } },
+      "status": { "successBg": { "$value": "{color.success.500}" }, "successSubtle": { "$value": "{color.success.100}" }, "successText": { "$value": "{color.success.700}" }, "warningBg": { "$value": "{color.warning.500}" }, "warningSubtle": { "$value": "{color.warning.100}" }, "warningText": { "$value": "{color.warning.700}" }, "dangerBg": { "$value": "{color.danger.500}" }, "dangerSubtle": { "$value": "{color.danger.100}" }, "dangerText": { "$value": "{color.danger.700}" }, "infoBg": { "$value": "{color.info.500}" }, "infoSubtle": { "$value": "{color.info.100}" }, "infoText": { "$value": "{color.info.700}" } },
+      "focus":  { "ring": { "$value": "{color.gold.600}" }, "ringOffset": { "$value": "{color.neutral.0}" } }
+    },
+    "dark": {
+      "$type": "color",
+      "bg":     { "canvas": { "$value": "{color.neutral.950}" }, "surface": { "$value": "{color.neutral.900}" }, "surfaceRaised": { "$value": "{color.neutral.800}" }, "surfaceSunken": { "$value": "{color.neutral.1000}" }, "inverse": { "$value": "{color.neutral.50}" }, "subtle": { "$value": "#ffffff0f" }, "subtleHover": { "$value": "#ffffff1a" }, "brand": { "$value": "{color.gold.500}" }, "brandHover": { "$value": "{color.gold.400}" }, "brandActive": { "$value": "{color.gold.300}" }, "brandSubtle": { "$value": "#e5a82b24" } },
+      "text":   { "primary": { "$value": "{color.neutral.50}" }, "secondary": { "$value": "{color.neutral.300}" }, "tertiary": { "$value": "{color.neutral.400}" }, "disabled": { "$value": "{color.neutral.600}" }, "inverse": { "$value": "{color.neutral.950}" }, "brand": { "$value": "{color.gold.300}" }, "onBrand": { "$value": "{color.static.inkOnGold}" }, "link": { "$value": "{color.gold.300}" } },
+      "border": { "subtle": { "$value": "#ffffff14" }, "default": { "$value": "#ffffff24" }, "strong": { "$value": "#ffffff3d" }, "brand": { "$value": "{color.gold.400}" } },
+      "icon":   { "primary": { "$value": "{color.neutral.100}" }, "secondary": { "$value": "{color.neutral.400}" }, "brand": { "$value": "{color.gold.300}" }, "onBrand": { "$value": "{color.static.inkOnGold}" } },
+      "status": { "successBg": { "$value": "{color.success.500}" }, "successSubtle": { "$value": "#1f9d5529" }, "successText": { "$value": "{color.success.300}" }, "warningBg": { "$value": "{color.warning.500}" }, "warningSubtle": { "$value": "#d187002e" }, "warningText": { "$value": "{color.warning.300}" }, "dangerBg": { "$value": "{color.danger.500}" }, "dangerSubtle": { "$value": "#d92d2d2e" }, "dangerText": { "$value": "{color.danger.300}" }, "infoBg": { "$value": "{color.info.500}" }, "infoSubtle": { "$value": "#2563cd2e" }, "infoText": { "$value": "{color.info.300}" } },
+      "focus":  { "ring": { "$value": "{color.gold.300}" }, "ringOffset": { "$value": "{color.neutral.950}" } }
+    }
+  },
+
+  "gradient": {
+    "$type": "gradient",
+    "gold": {
+      "$value": [
+        { "color": "#ffd976", "position": 0 },
+        { "color": "#e8b33c", "position": 0.48 },
+        { "color": "#b8791a", "position": 1 }
+      ],
+      "$description": "Primary brand gradient, 135deg."
+    },
+    "goldMetallic": {
+      "$value": [
+        { "color": "#b8791a", "position": 0 },
+        { "color": "#f7d47a", "position": 0.22 },
+        { "color": "#fff4cf", "position": 0.42 },
+        { "color": "#e8b33c", "position": 0.6 },
+        { "color": "#a86c12", "position": 0.82 },
+        { "color": "#d9a33a", "position": 1 }
+      ],
+      "$description": "Metallic sheen — hero, badges, premium surfaces only."
+    },
+    "goldSoft": {
+      "$value": [
+        { "color": "#fff6dd", "position": 0 },
+        { "color": "#ffe9b0", "position": 1 }
+      ]
+    }
+  },
+
+  "font": {
+    "$type": "fontFamily",
+    "sans": { "$value": ["Inter", "Inter var", "ui-sans-serif", "system-ui", "Segoe UI", "Roboto", "sans-serif"] },
+    "mono": { "$value": ["JetBrains Mono", "ui-monospace", "SFMono-Regular", "Menlo", "monospace"] }
+  }
+}

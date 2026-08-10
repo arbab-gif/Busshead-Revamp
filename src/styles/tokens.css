@@ -1,0 +1,314 @@
+/* ==========================================================================
+   Busshead — Color System
+   Ramps sampled from the Figma file (IfwOeq0x0i3G5WZHCC8hRt), not invented.
+   Layer 1: primitives (raw ramps, never used directly in components)
+   Layer 2: semantic tokens (what components consume)
+   Dark-first: dark is the default theme, light is the opt-in.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. PRIMITIVES
+   -------------------------------------------------------------------------- */
+:root {
+  /* Brand — Gold. 200/400/500/600 are sampled verbatim from the brand gradient. */
+  --gold-50:  #fffdea;
+  --gold-100: #fff9c2;
+  --gold-200: #fdf383;
+  --gold-300: #f8e469;
+  --gold-400: #f3d95d;
+  --gold-500: #eec340; /* core */
+  --gold-600: #d0a318;
+  --gold-700: #a37f0d;
+  --gold-800: #7a5f08; /* lowest tone that passes AA as text on white (6:1) */
+  --gold-900: #4f3d05;
+  --gold-950: #302503;
+
+  /* Neutral — cool blue-grey. Every step sampled from the existing screens. */
+  --neutral-0:    #ffffff;
+  --neutral-25:   #fcfcfe;
+  --neutral-50:   #f2f5f6;
+  --neutral-100:  #e9edee;
+  --neutral-200:  #d8dfe0;
+  --neutral-300:  #b6c2c3;
+  --neutral-400:  #9ea9aa;
+  --neutral-500:  #8d9a9b;
+  --neutral-600:  #626d6f;
+  --neutral-700:  #51595a;
+  --neutral-800:  #333839;
+  --neutral-900:  #292d32;
+  --neutral-950:  #25292a; /* the app's primary dark surface */
+  --neutral-1000: #000000;
+
+  /* Supporting brand colours already in use */
+  --accent-steel:     #466177;
+  --accent-lime:      #b7bf49;
+  --accent-deep-teal: #012d28;
+
+  /* Status */
+  --success-100: #d6f2e5; --success-300: #5cc99b; --success-500: #21ab70;
+  --success-700: #1c8f5d; --success-900: #0d4b31;
+
+  /* Orange-shifted so it never reads as the gold brand colour */
+  --warning-100: #fceccf; --warning-300: #f0b95c; --warning-500: #e08a1e;
+  --warning-700: #9c5c0c; --warning-900: #523007;
+
+  --danger-100:  #fddcdc; --danger-300:  #f79191; --danger-500:  #f14d4d;
+  --danger-700:  #b02020; --danger-900:  #5e1010;
+
+  --info-100:    #dbe6f5; --info-300:    #7fa6dd; --info-500:    #3b73c4;
+  --info-700:    #264a80; --info-900:    #132644;
+
+  /* Static — do not flip between themes. */
+  --ink-on-gold: #302503; /* text/icons on any gold fill or the gold gradient */
+  --white-static: #ffffff;
+  --black-static: #000000;
+
+  /* Typography */
+  --font-sans: "Inter", "Inter var", ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* --------------------------------------------------------------------------
+   2. SEMANTIC TOKENS — DARK (default; the app is dark-first)
+   -------------------------------------------------------------------------- */
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg-canvas:         var(--neutral-1000);
+  --bg-surface:        var(--neutral-950);
+  --bg-surface-raised: var(--neutral-900);
+  --bg-surface-sunken: var(--neutral-1000);
+  --bg-inverse:        var(--neutral-50);
+  --bg-overlay:        rgb(0 0 0 / 0.68);
+
+  --bg-subtle:        rgb(255 255 255 / 0.06);
+  --bg-subtle-hover:  rgb(255 255 255 / 0.10);
+  --bg-subtle-active: rgb(255 255 255 / 0.14);
+  --bg-disabled:      rgb(255 255 255 / 0.05);
+
+  --bg-brand:         var(--gold-500);
+  --bg-brand-hover:   var(--gold-400);
+  --bg-brand-active:  var(--gold-300);
+  --bg-brand-subtle:  rgb(238 195 64 / 0.14);
+  --bg-accent-lime:   var(--accent-lime);
+  --bg-accent-steel:  var(--accent-steel);
+
+  --text-primary:    var(--neutral-0);
+  --text-secondary:  var(--neutral-300);
+  --text-tertiary:   var(--neutral-500);
+  --text-disabled:   var(--neutral-600);
+  --text-inverse:    var(--neutral-950);
+  --text-brand:      var(--gold-300);
+  --text-on-brand:   var(--ink-on-gold);
+  --text-link:       var(--gold-300);
+  --text-link-hover: var(--gold-200);
+
+  --border-subtle:   rgb(255 255 255 / 0.08);
+  --border-default:  rgb(255 255 255 / 0.14);
+  --border-strong:   rgb(255 255 255 / 0.24);
+  --border-brand:    var(--gold-500);
+  --border-disabled: rgb(255 255 255 / 0.06);
+
+  --icon-primary:   var(--neutral-0);
+  --icon-secondary: var(--neutral-400);
+  --icon-brand:     var(--gold-400);
+  --icon-on-brand:  var(--ink-on-gold);
+
+  --bg-success: var(--success-500); --bg-success-subtle: rgb(33 171 112 / 0.18);
+  --text-success: var(--success-300); --border-success: rgb(92 201 155 / 0.35);
+
+  --bg-warning: var(--warning-500); --bg-warning-subtle: rgb(224 138 30 / 0.18);
+  --text-warning: var(--warning-300); --border-warning: rgb(240 185 92 / 0.35);
+
+  --bg-danger: var(--danger-500);  --bg-danger-subtle: rgb(241 77 77 / 0.18);
+  --text-danger: var(--danger-300); --border-danger: rgb(247 145 145 / 0.35);
+
+  --bg-info: var(--info-500);      --bg-info-subtle: rgb(59 115 196 / 0.18);
+  --text-info: var(--info-300);    --border-info: rgb(127 166 221 / 0.35);
+
+  --focus-ring:        var(--gold-300);
+  --focus-ring-offset: var(--neutral-1000);
+
+  /* The brand gradient — matches the "Linear" paint style in Figma exactly */
+  --gradient-gold: linear-gradient(135deg,
+    #eec340 0%, #f3d95d 17%, #fdf383 33%, #f6e66c 50%,
+    #e2b527 67%, #f3dc62 83%, #fffb8d 100%);
+  --gradient-gold-soft: linear-gradient(135deg, rgb(238 195 64 / 0.20) 0%, rgb(208 163 24 / 0.08) 100%);
+  --gradient-gold-text: linear-gradient(135deg, #fdf383 0%, #eec340 55%, #d0a318 100%);
+  --gradient-brand-glow: radial-gradient(60% 60% at 50% 0%, rgb(238 195 64 / 0.16) 0%, transparent 100%);
+
+  --shadow-xs: 0 1px 2px rgb(0 0 0 / 0.40);
+  --shadow-sm: 0 2px 6px rgb(0 0 0 / 0.45);
+  --shadow-md: 0 8px 20px -6px rgb(0 0 0 / 0.55);
+  --shadow-lg: 0 20px 40px -12px rgb(0 0 0 / 0.65);
+  --shadow-brand: 0 8px 28px -8px rgb(238 195 64 / 0.35);
+}
+
+/* --------------------------------------------------------------------------
+   3. SEMANTIC TOKENS — LIGHT
+   -------------------------------------------------------------------------- */
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --bg-canvas:         var(--neutral-50);
+  --bg-surface:        var(--neutral-0);
+  --bg-surface-raised: var(--neutral-0);
+  --bg-surface-sunken: var(--neutral-100);
+  --bg-inverse:        var(--neutral-950);
+  --bg-overlay:        rgb(37 41 42 / 0.55);
+
+  --bg-subtle:        var(--neutral-100);
+  --bg-subtle-hover:  var(--neutral-200);
+  --bg-subtle-active: var(--neutral-300);
+  --bg-disabled:      var(--neutral-100);
+
+  --bg-brand:         var(--gold-500);
+  --bg-brand-hover:   var(--gold-600);
+  --bg-brand-active:  var(--gold-700);
+  --bg-brand-subtle:  var(--gold-50);
+
+  --text-primary:    var(--neutral-950);
+  --text-secondary:  var(--neutral-600);
+  --text-tertiary:   var(--neutral-500);
+  --text-disabled:   var(--neutral-400);
+  --text-inverse:    var(--neutral-0);
+  --text-brand:      var(--gold-800); /* gold-500 is 1.9:1 on white — never text */
+  --text-on-brand:   var(--ink-on-gold);
+  --text-link:       var(--gold-800);
+  --text-link-hover: var(--gold-900);
+
+  --border-subtle:   var(--neutral-200);
+  --border-default:  var(--neutral-300);
+  --border-strong:   var(--neutral-400);
+  --border-brand:    var(--gold-500);
+  --border-disabled: var(--neutral-200);
+
+  --icon-primary:   var(--neutral-800);
+  --icon-secondary: var(--neutral-500);
+  --icon-brand:     var(--gold-600);
+  --icon-on-brand:  var(--ink-on-gold);
+
+  --bg-success-subtle: var(--success-100); --text-success: var(--success-700); --border-success: var(--success-300);
+  --bg-warning-subtle: var(--warning-100); --text-warning: var(--warning-700); --border-warning: var(--warning-300);
+  --bg-danger-subtle:  var(--danger-100);  --text-danger:  var(--danger-700);  --border-danger:  var(--danger-300);
+  --bg-info-subtle:    var(--info-100);    --text-info:    var(--info-700);    --border-info:    var(--info-300);
+
+  --focus-ring:        var(--gold-600);
+  --focus-ring-offset: var(--neutral-0);
+
+  --gradient-gold-soft: linear-gradient(135deg, #fffdea 0%, #fff9c2 100%);
+  --gradient-gold-text: linear-gradient(135deg, #a37f0d 0%, #d0a318 60%, #7a5f08 100%);
+  --gradient-brand-glow: radial-gradient(60% 60% at 50% 0%, rgb(238 195 64 / 0.22) 0%, transparent 100%);
+
+  --shadow-xs: 0 1px 2px rgb(37 41 42 / 0.06);
+  --shadow-sm: 0 2px 6px rgb(37 41 42 / 0.08);
+  --shadow-md: 0 8px 20px -6px rgb(37 41 42 / 0.12);
+  --shadow-lg: 0 20px 40px -12px rgb(37 41 42 / 0.18);
+  --shadow-brand: 0 8px 24px -8px rgb(208 163 24 / 0.45);
+}
+
+/* System preference — only flips to light when the user hasn't chosen dark */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    color-scheme: light;
+
+    --bg-canvas: var(--neutral-50);
+    --bg-surface: var(--neutral-0);
+    --bg-surface-raised: var(--neutral-0);
+    --bg-surface-sunken: var(--neutral-100);
+    --bg-inverse: var(--neutral-950);
+    --bg-overlay: rgb(37 41 42 / 0.55);
+
+    --bg-subtle: var(--neutral-100);
+    --bg-subtle-hover: var(--neutral-200);
+    --bg-subtle-active: var(--neutral-300);
+    --bg-disabled: var(--neutral-100);
+
+    --bg-brand-hover: var(--gold-600);
+    --bg-brand-active: var(--gold-700);
+    --bg-brand-subtle: var(--gold-50);
+
+    --text-primary: var(--neutral-950);
+    --text-secondary: var(--neutral-600);
+    --text-tertiary: var(--neutral-500);
+    --text-disabled: var(--neutral-400);
+    --text-inverse: var(--neutral-0);
+    --text-brand: var(--gold-800);
+    --text-link: var(--gold-800);
+    --text-link-hover: var(--gold-900);
+
+    --border-subtle: var(--neutral-200);
+    --border-default: var(--neutral-300);
+    --border-strong: var(--neutral-400);
+    --border-disabled: var(--neutral-200);
+
+    --icon-primary: var(--neutral-800);
+    --icon-secondary: var(--neutral-500);
+    --icon-brand: var(--gold-600);
+
+    --bg-success-subtle: var(--success-100); --text-success: var(--success-700);
+    --bg-warning-subtle: var(--warning-100); --text-warning: var(--warning-700);
+    --bg-danger-subtle:  var(--danger-100);  --text-danger:  var(--danger-700);
+    --bg-info-subtle:    var(--info-100);    --text-info:    var(--info-700);
+
+    --focus-ring: var(--gold-600);
+    --focus-ring-offset: var(--neutral-0);
+
+    --gradient-gold-soft: linear-gradient(135deg, #fffdea 0%, #fff9c2 100%);
+    --gradient-gold-text: linear-gradient(135deg, #a37f0d 0%, #d0a318 60%, #7a5f08 100%);
+
+    --shadow-xs: 0 1px 2px rgb(37 41 42 / 0.06);
+    --shadow-sm: 0 2px 6px rgb(37 41 42 / 0.08);
+    --shadow-md: 0 8px 20px -6px rgb(37 41 42 / 0.12);
+    --shadow-lg: 0 20px 40px -12px rgb(37 41 42 / 0.18);
+    --shadow-brand: 0 8px 24px -8px rgb(208 163 24 / 0.45);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   4. BASE + UTILITIES
+   -------------------------------------------------------------------------- */
+html {
+  font-family: var(--font-sans);
+  font-feature-settings: "cv11", "ss01";
+  font-variation-settings: "opsz" 32;
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Gold gradient text — solid fallback first, then clipped */
+.text-gradient-gold {
+  color: var(--text-brand);
+  background: var(--gradient-gold-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Gradient-bordered surface (mask keeps the fill themable) */
+.border-gradient-gold {
+  position: relative;
+  background: var(--bg-surface);
+  border-radius: 12px;
+}
+.border-gradient-gold::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: var(--gradient-gold);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}

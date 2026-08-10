@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Busshead</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="app">
+  <div class="viewport">
+
+    <!-- SPLASH -->
+    <section class="screen active" id="screen-splash">
+      <img class="splash-logo" src="assets/busshead-logo.png" alt="Busshead" />
+      <div class="splash-bar"></div>
+    </section>
+
+    <!-- LOGIN -->
+    <section class="screen" id="screen-login">
+      <div class="brand-mark"><img src="assets/busshead-logo.png" alt="" /><span>Busshead</span></div>
+      <div class="headline-block">
+        <h1 class="headline">Log in</h1>
+        <p class="subtitle">Welcome back! Enter your details below.</p>
+      </div>
+      <form class="form" data-form="login">
+        <div class="field">
+          <label>Email <span class="req">*</span></label>
+          <div class="input-wrap">
+            <input class="input" type="email" name="email" placeholder="Enter Email Address" required />
+          </div>
+        </div>
+        <div class="field">
+          <label>Password <span class="req">*</span></label>
+          <div class="input-wrap has-icon">
+            <input class="input" type="password" name="password" placeholder="Enter Password" required />
+            <button type="button" class="toggle-visibility" data-toggle-password>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+          <div class="link-row-end"><button type="button" class="link" data-nav="forgot">Forgot Password?</button></div>
+        </div>
+        <div class="actions">
+          <button type="submit" class="btn btn-primary"><span class="btn-label">Log in</span><span class="spinner"></span></button>
+          <p class="footer-text">Don&apos;t have an account? <button type="button" class="link" data-nav="signup">Register</button></p>
+        </div>
+      </form>
+    </section>
+
+    <!-- SIGN UP -->
+    <section class="screen" id="screen-signup">
+      <div class="brand-mark"><img src="assets/busshead-logo.png" alt="" /><span>Busshead</span></div>
+      <div class="headline-block">
+        <h1 class="headline">Sign up</h1>
+        <p class="subtitle">Join the Busshead community.</p>
+      </div>
+      <form class="form" data-form="signup">
+        <div class="row">
+          <div class="field">
+            <label>First Name <span class="req">*</span></label>
+            <input class="input" type="text" name="firstName" placeholder="Enter First Name" required />
+          </div>
+          <div class="field">
+            <label>Last Name <span class="req">*</span></label>
+            <input class="input" type="text" name="lastName" placeholder="Enter Last Name" required />
+          </div>
+        </div>
+        <div class="field">
+          <label>Email <span class="req">*</span></label>
+          <input class="input" type="email" name="email" placeholder="Enter Email Address" required />
+        </div>
+        <div class="field">
+          <label>Password <span class="req">*</span></label>
+          <div class="input-wrap has-icon">
+            <input class="input" type="password" name="password" placeholder="Enter Password" required minlength="6" />
+            <button type="button" class="toggle-visibility" data-toggle-password>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="field">
+          <label>Confirm Password <span class="req">*</span></label>
+          <div class="input-wrap has-icon">
+            <input class="input" type="password" name="confirmPassword" placeholder="Enter Password" required data-confirm-of="password" />
+            <button type="button" class="toggle-visibility" data-toggle-password>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+          <p class="field-error" data-error-for="confirmPassword"></p>
+        </div>
+        <label class="checkbox-row" data-checkbox>
+          <span class="checkbox-box"><svg width="12" height="10" viewBox="0 0 12 10" fill="none"><path d="M1 5l3.2 3.2L11 1" stroke="#2b1e04" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <input type="checkbox" class="sr-only" name="agree" required />
+          <span class="checkbox-text">By signing up, you accept our <b>Terms &amp; Conditions</b> &amp; <b>Privacy Policy</b></span>
+        </label>
+        <div class="actions">
+          <button type="submit" class="btn btn-primary"><span class="btn-label">Sign up</span><span class="spinner"></span></button>
+          <p class="footer-text">Already have an account? <button type="button" class="link" data-nav="login">Log in</button></p>
+        </div>
+      </form>
+    </section>
+
+    <!-- COMPLETE PROFILE -->
+    <section class="screen" id="screen-profile">
+      <div class="back-row"><button type="button" class="back-link" data-nav="signup">&#8592; Back</button></div>
+      <div class="headline-block">
+        <h1 class="headline">Complete Profile</h1>
+        <p class="subtitle">Add a few details so people can recognize you.</p>
+      </div>
+      <form class="form" data-form="profile">
+        <div class="avatar-block">
+          <label class="avatar-circle" id="avatarCircle">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <input type="file" accept="image/*" class="sr-only" id="avatarInput" />
+          </label>
+          <button type="button" class="upload-btn" id="uploadBtn">Upload</button>
+        </div>
+        <div class="field">
+          <label>Bio <span class="req">*</span></label>
+          <textarea class="input" name="bio" placeholder="Tell us a little about yourself" required></textarea>
+        </div>
+        <div class="field">
+          <label>Phone Number <span class="req">*</span></label>
+          <div class="phone-input">
+            <span class="flag">🇺🇸</span>
+            <span class="code">+1</span>
+            <span class="divider"></span>
+            <input type="tel" inputmode="numeric" name="phone" placeholder="XXXX XXXX XXX" required />
+          </div>
+        </div>
+        <div class="actions">
+          <button type="submit" class="btn btn-primary"><span class="btn-label">Continue</span><span class="spinner"></span></button>
+        </div>
+      </form>
+    </section>
+
+    <!-- OTP VERIFICATION -->
+    <section class="screen" id="screen-otp">
+      <div class="back-row"><button type="button" class="back-link" data-back>&#8592; Back</button></div>
+      <div class="headline-block">
+        <h1 class="headline" id="otpHeadline">OTP Verification</h1>
+        <p class="subtitle" id="otpSubtitle">Enter a verification code send to <b>abc@gmail.com</b></p>
+      </div>
+      <form class="form" data-form="otp">
+        <div class="otp-row" id="otpRow">
+          <input class="otp-box" maxlength="1" inputmode="numeric" />
+          <input class="otp-box" maxlength="1" inputmode="numeric" />
+          <input class="otp-box" maxlength="1" inputmode="numeric" />
+          <input class="otp-box" maxlength="1" inputmode="numeric" />
+          <input class="otp-box" maxlength="1" inputmode="numeric" />
+          <input class="otp-box" maxlength="1" inputmode="numeric" />
+        </div>
+        <p class="otp-meta" id="otpTimer">(00:59)</p>
+        <p class="otp-meta">Didn&apos;t receive a code? <button type="button" class="link" id="resendBtn" disabled>Resend</button></p>
+        <div class="actions">
+          <button type="submit" class="btn btn-primary" id="verifyBtn" disabled><span class="btn-label">Verify</span><span class="spinner"></span></button>
+        </div>
+      </form>
+    </section>
+
+    <!-- FORGOT PASSWORD -->
+    <section class="screen" id="screen-forgot">
+      <div class="back-row"><button type="button" class="back-link" data-nav="login">&#8592; Back</button></div>
+      <div class="headline-block">
+        <h1 class="headline">Forgot Password?</h1>
+        <p class="subtitle">Enter a verification code send to <b>abc@gmail.com</b></p>
+      </div>
+      <form class="form" data-form="forgot">
+        <div class="field">
+          <label>Email <span class="req">*</span></label>
+          <input class="input" type="email" name="email" placeholder="Enter Email Address" required />
+        </div>
+        <div class="actions">
+          <button type="submit" class="btn btn-primary"><span class="btn-label">Continue</span><span class="spinner"></span></button>
+        </div>
+      </form>
+    </section>
+
+    <!-- SET NEW PASSWORD -->
+    <section class="screen" id="screen-reset">
+      <div class="back-row"><button type="button" class="back-link" data-back>&#8592; Back</button></div>
+      <div class="headline-block">
+        <h1 class="headline">Set a New Password</h1>
+        <p class="subtitle">Create a New Password and Remember it</p>
+      </div>
+      <form class="form" data-form="reset">
+        <div class="field">
+          <label>New Password <span class="req">*</span></label>
+          <div class="input-wrap has-icon">
+            <input class="input" type="password" name="password" placeholder="Enter Password" required minlength="6" />
+            <button type="button" class="toggle-visibility" data-toggle-password>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="field">
+          <label>Confirm New Password <span class="req">*</span></label>
+          <div class="input-wrap has-icon">
+            <input class="input" type="password" name="confirmPassword" placeholder="Enter Password" required data-confirm-of="password" />
+            <button type="button" class="toggle-visibility" data-toggle-password>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+          <p class="field-error" data-error-for="confirmPassword"></p>
+        </div>
+        <div class="actions">
+          <button type="submit" class="btn btn-primary"><span class="btn-label">Updated Password</span><span class="spinner"></span></button>
+        </div>
+      </form>
+    </section>
+
+    <!-- SUCCESS / HOME -->
+    <section class="screen success-screen" id="screen-home">
+      <img src="assets/busshead-logo.png" alt="Busshead" />
+      <h1>You&apos;re in 🎉</h1>
+      <p>Auth flow complete — the feed, stories, and posting experience come next.</p>
+      <div class="actions" style="width:100%; margin-top:24px;">
+        <button type="button" class="btn btn-secondary" data-nav="login">Log out</button>
+      </div>
+    </section>
+
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

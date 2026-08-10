@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "busshead-dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev"],
+      "port": 5173
+    },
+    {
+      "name": "busshead-web",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["web/serve.cjs"],
+      "port": 5500
+    }
+  ]
+}
