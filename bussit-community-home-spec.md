@@ -1,8 +1,8 @@
 # Bussit — Community Home Revamp
 
-**Status:** Proposal. Nothing has been written to Figma.
-**Scope:** Community Home only. Remaining screens are blocked on two decisions (see §10).
-**Date:** 2026-08-09
+**Status:** Partly built. Nothing has been written to Figma.
+**Scope:** Community Home, plus Comments, Post view, Saved and profiles (see §13).
+**Date:** 2026-08-09, revised 2026-08-11
 
 ---
 
@@ -245,7 +245,11 @@ One row. Icon plus count inline, left group `like · dislike · comment`, `save`
 
 ---
 
-## 10. Open decisions — these block the remaining screens
+## 10. Open decisions
+
+> **Revised 2026-08-11.** These no longer block work: the screens below were built
+> while they stood open, taking the recommendation in each case. They remain open
+> as product decisions, and reversing either is a small change.
 
 ### 10.1 Dislike — in or out?
 
@@ -275,10 +279,14 @@ Both cannot be right. This decision determines the post component, which every r
 
 There are 15 flows in the Old Design section. Dependency order, not file order:
 
-1. **Post Detail** — inherits the post component directly
-2. **Comments** — inherits the action row and credit line
-3. **Post Creation** — defines what the three post forms can contain
-4. Then: Story Posting, Reporting, Block/Unblock, Unfollow, Search User, Notifications
+1. ~~**Post Detail**~~ — built, see §13
+2. ~~**Comments**~~ — built, see §13
+3. **Post Creation** — partly built as the composer; the media picker is not wired
+   to a real file input
+4. Then: Story Posting, Reporting, Unfollow, Search User, Notifications
+
+Block and Unblock now exist as entry points on `/user.html`, but the flows behind
+them are not built.
 
 ---
 
@@ -295,3 +303,48 @@ All from `DNPJORTklMnCjYahkSQIs4`:
 | `2383:7607` | Second user avatar |
 
 Baked-in overlays were patched out programmatically. See §2.4 — these need fixing at source.
+
+---
+
+## 13. What has been built
+
+Working front-end in `web/`, run with `node web/serve.cjs`.
+
+| Screen | Where | Notes |
+|---|---|---|
+| Community Home | `/` | Feed, stories, composer, speed-dial create |
+| Comments | panel on `/` | One level of replies, owner-only edit and delete, like anything |
+| Post view | panel on `/` | Full-bleed media, carousel dots, actions mirror the feed |
+| Saved | `/saved.html` | Three-up grid; unsaving happens in the post view and is undoable |
+| Your profile | `/profile.html` | Edit profile, Share |
+| Another profile | `/user.html` | Follow, Message, and a Share / Report / Block overflow |
+
+### Audit fixes carried into the build
+
+- One action row per post, against the two and sometimes three in §2.1
+- No overlapping icons; the 6px collision is gone
+- Tap targets meet 44 × 44 on every screen built in this pass
+- Semantic tokens with no alpha baked into hex, so light and dark are peers
+- The carousel index is a real component reading from the post's declared media,
+  so it cannot drift from the images that exist the way `1 / 3` did
+
+### Decisions taken during the build
+
+- **Dislike kept.** Recommendation in §10.1 is still to cut it; it stays until called.
+- **Full-bleed media**, departing from the inset direction in §7.2. This is §10.2
+  resolved in favour of photo-led, and it is a small change to reverse.
+- **Danger tokens added** — `--danger`, `--danger-fill`, `--danger-ink` in both
+  themes, measured 6.54 : 1 light and 7.09 : 1 dark. §4 had no semantic danger
+  colour, so a destructive action had nothing to reference.
+
+### Still outstanding in the build
+
+- The feed's `…more` overlays the end of line two rather than clamping, so a word
+  can be cut mid-glyph. `.post-body` sets `-webkit-line-clamp` with
+  `display: flow-root`; the clamp needs `display: -webkit-box`.
+- Some tap targets in the older feed markup remain under 44 × 44.
+- A saved video opens as its still; the post view has no video treatment on the
+  data path.
+- One page exists per profile case, not per person.
+
+---
