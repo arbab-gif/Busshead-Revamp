@@ -18,7 +18,12 @@ Then open **http://localhost:5500**. No build step and no dependencies — `web/
 | URL | Screen |
 |---|---|
 | `/` | Community Home (feed) |
-| `/profile.html` | Profile |
+| `/post.html` | Post detail — full copy, threaded comments |
+| `/profile.html` | Your profile |
+| `/profile.html#user=amaraosei` | Another user's profile (Follow / Message) |
+| `/saved.html` | Saved posts |
+| `/search.html` | Find people |
+| `/activity.html` | Activity / notifications |
 | `/index.html` | Auth flow (splash → login → sign up → OTP → reset) |
 
 ---
@@ -89,11 +94,25 @@ detached search circle and a create FAB.
 **Composer** — `✕` / labelled **Post** pill / author / body / square media tiles with corner remove /
 Photo + Video toolbar.
 
-**Profile** — cover photo running to the top edge with the status bar over it, left-aligned avatar,
-counts as a sentence, and **Posts / Reels** tabs. Posts render as full cards; Reels as a 9:16 grid.
+**Post detail** — full untruncated copy, six comment threads with replies on a connected spine, and a
+composer. Reply is offered on top-level comments only.
+
+**Profile** — centred header, hamburger menu, follower / following stat blocks, and icon tabs for
+**Posts** and **Reels**, both as grids. Another user's profile swaps in Follow / Message, adds a back
+arrow and drops the bottom nav.
+
+**Search** — live filtering with the match highlighted, and a Follow button on every result.
+
+**Activity** — grouped Today / Yesterday / Earlier, unread marked by a tint *and* a brand edge, post
+thumbnails on content notifications, Follow buttons on follow notifications, plus suggestions.
+
+**Saved** — large title, grid of saved posts with carousel and reel badges.
 
 **Feed extras** — sponsored posts carry a reach count that opens a "Seen by" sheet; posts surfaced
-because someone you follow commented show that context plus the comment itself.
+because someone you follow commented show that context plus the comment itself. Share opens a custom
+sheet: pick recipients, add a message, send.
+
+Verified accounts carry a blue tick wherever their name appears.
 
 ### Audit fixes verified in the build
 

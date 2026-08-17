@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Bussit — Post</title>
+<link rel="stylesheet" href="community.css" />
+</head>
+<body>
+
+<button class="theme-toggle" id="themeToggle">Dark</button>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <g id="i-back"><path d="M15 18l-6-6 6-6"/></g>
+  <g id="i-more"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></g>
+  <g id="i-like"><path d="M6.4 10.4V20H4.1A1.1 1.1 0 0 1 3 18.9v-7.4a1.1 1.1 0 0 1 1.1-1.1z"/><path d="m6.4 10.4 4.4-7a1 1 0 0 1 1.8.5v5.4h5.1a2 2 0 0 1 2 2.35l-1.05 6.4A2 2 0 0 1 15.75 20H6.4z"/></g>
+  <g id="i-comment"><path d="M20 4.6H4A1.3 1.3 0 0 0 2.7 5.9v9.3A1.3 1.3 0 0 0 4 16.5h2.8v3.8l4.5-3.8H20a1.3 1.3 0 0 0 1.3-1.3V5.9A1.3 1.3 0 0 0 20 4.6z"/></g>
+  <g id="i-save"><path d="M6.4 3.5h11.2a.9.9 0 0 1 .9.9v16.1l-6.5-3.9-6.5 3.9V4.4a.9.9 0 0 1 .9-.9z"/></g>
+  <g id="i-share"><path d="M4 12v7a1.4 1.4 0 0 0 1.4 1.4h13.2A1.4 1.4 0 0 0 20 19v-7"/><path d="M12 3.5v12M7.8 7.7 12 3.5l4.2 4.2"/></g>
+</defs></svg>
+
+<div class="phone" id="phone">
+
+  <div class="status">
+    <div>9:41</div>
+    <div class="status-right">
+      <svg width="18" height="12" viewBox="0 0 18 12"><g fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></g></svg>
+      <svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 10.6 5.6 8.1a3.4 3.4 0 0 1 4.8 0zM3.3 5.8a6.7 6.7 0 0 1 9.4 0l1.5-1.6a8.9 8.9 0 0 0-12.4 0z" fill="currentColor"/></svg>
+      <svg width="25" height="12" viewBox="0 0 25 12"><rect x="0.5" y="0.5" width="21" height="11" rx="3" fill="none" stroke="currentColor" stroke-opacity=".45"/><rect x="2" y="2" width="18" height="8" rx="1.6" fill="currentColor"/><path d="M23 4v4a2 2 0 0 0 0-4z" fill="currentColor" fill-opacity=".45"/></svg>
+    </div>
+  </div>
+
+  <div class="detail-bar">
+    <button class="icon-btn" aria-label="Back" onclick="location.href='community.html'">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-back"/></svg>
+    </button>
+    <span class="detail-title">Post</span>
+    <button class="icon-btn" id="postMore" aria-label="More options">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><use href="#i-more"/></svg>
+    </button>
+  </div>
+
+  <div class="scroll" id="scroll">
+
+    <article class="post" id="detailPost">
+      <div class="credit">
+        <div class="avatar"><img src="assets/avatar1.png" width="152" height="152" alt="" /></div>
+        <div class="who">
+          <div class="name">William Jackson</div>
+          <div class="meta">2h ago · <b>Follow</b></div>
+        </div>
+      </div>
+      <!-- full copy, no clamp on the detail screen -->
+      <div class="post-copy">
+        <p class="post-body detail-body">Just tried out the new collection from Busshead — the quality is amazing and delivery was super fast. Been using it for a week now and it has completely changed my routine. The packaging felt premium and everything arrived sealed properly, which is not always the case with other suppliers I have used.</p>
+      </div>
+      <div class="media">
+        <img src="assets/post1.png" width="480" height="472" alt="Busshead product shot" />
+        <div class="carousel-index">1 / 3</div>
+      </div>
+      <div class="actions">
+        <button class="action" data-toggle="like"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><use href="#i-like"/></svg><span class="count">8</span></button>
+        <button class="action"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><use href="#i-comment"/></svg><span class="count" id="detailCount">3</span></button>
+        <button class="action" data-toggle="share" aria-label="Share"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#i-share"/></svg></button>
+        <span class="spring"></span>
+        <button class="action" data-toggle="save" aria-label="Save"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><use href="#i-save"/></svg></button>
+      </div>
+    </article>
+
+    <div class="detail-divider"></div>
+    <h2 class="detail-heading">Comments</h2>
+    <div id="commentsList"></div>
+  </div>
+
+  <div class="reply-bar" id="replyBar" hidden>
+    Replying to <b id="replyWho"></b>
+    <button type="button" id="replyCancel">Cancel</button>
+  </div>
+  <form class="comment-compose" id="commentForm">
+    <span class="viewer-avatar"><img src="assets/me.png" width="208" height="208" alt="" /></span>
+    <input id="commentInput" placeholder="Add a comment…" autocomplete="off" />
+    <button type="submit" id="commentSend" disabled>Post</button>
+  </form>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<script src="post.js"></script>
+</body>
+</html>

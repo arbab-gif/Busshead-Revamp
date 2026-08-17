@@ -27,6 +27,9 @@
   <g id="i-pin"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></g>
   <g id="i-cal"><rect x="3.4" y="5.2" width="17.2" height="15.4" rx="2.4"/><path d="M3.4 10h17.2M8 3.4v3.6M16 3.4v3.6"/></g>
   <g id="i-store"><path d="M4 9.5h16V19a1.4 1.4 0 0 1-1.4 1.4H5.4A1.4 1.4 0 0 1 4 19z"/><path d="M3.2 9.5 5 4.2h14l1.8 5.3"/></g>
+  <g id="i-menu"><path d="M4 6.6h16M4 12h16M4 17.4h16"/></g>
+  <g id="i-grid"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="1.8"/><path d="M9.07 3.2v17.6M14.93 3.2v17.6M3.2 9.07h17.6M3.2 14.93h17.6"/></g>
+  <g id="i-reels"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="3.4"/><path d="m8.2 3.4 3.2 5.4M14 3.4l3.2 5.4M3.4 8.8h17.2"/><path d="M10.4 12.6 14.8 15l-4.4 2.4z"/></g>
 </defs></svg>
 
 <div class="phone profile-page" id="phone">
@@ -43,25 +46,29 @@
   <!-- Everything below scrolls as one continuous page -->
   <div class="scroll" id="scroll">
 
-    <div class="p-cover">
-      <img src="assets/post1.png" alt="" />
-      <button class="p-back" aria-label="Back" onclick="location.href='community.html'">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-back"/></svg>
+    <div class="p-topbar">
+      <button class="icon-btn" aria-label="Menu">
+        <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><use href="#i-menu"/></svg>
       </button>
     </div>
 
     <div class="p-head">
-      <div class="p-avatar"><img src="assets/me.png" alt="" /></div>
+      <div class="p-avatar"><img src="assets/me.png" width="208" height="208" alt="" /></div>
 
       <h1 class="p-name">William Jackson</h1>
-      <div class="p-role">Wholesaler</div>
 
       <p class="p-bio">Stocking Busshead minis since day one. Drops every Friday — ask me anything about the collection.</p>
 
       <div class="p-counts">
-        <span><b>1,248</b> followers</span>
-        <span>·</span>
-        <span><b>340</b> following</span>
+        <button class="p-stat">
+          <span class="p-stat-n">1,248</span>
+          <span class="p-stat-l">Followers</span>
+        </button>
+        <span class="p-stat-div"></span>
+        <button class="p-stat">
+          <span class="p-stat-n">340</span>
+          <span class="p-stat-l">Following</span>
+        </button>
       </div>
 
       <div class="p-actions">
@@ -79,103 +86,37 @@
 
     <!-- Posts / Reels -->
     <div class="p-tabs" role="tablist">
-      <button class="p-tab is-active" data-tab="posts" role="tab" aria-selected="true">Posts</button>
-      <button class="p-tab" data-tab="reels" role="tab" aria-selected="false">Reels</button>
+      <button class="p-tab is-active" data-tab="posts" role="tab" aria-selected="true" aria-label="Posts" title="Posts">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><use href="#i-grid"/></svg>
+      </button>
+      <button class="p-tab" data-tab="reels" role="tab" aria-selected="false" aria-label="Reels" title="Reels">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><use href="#i-reels"/></svg>
+      </button>
       <span class="p-tab-ink" id="tabInk"></span>
     </div>
 
     <div class="p-panel" data-panel="posts">
-
-    <article class="post">
-      <div class="credit">
-        <div class="avatar"><img src="assets/me.png" alt="" /></div>
-        <div class="who">
-          <div class="name">William Jackson</div>
-          <div class="meta">2h ago</div>
-        </div>
-        <button class="icon-btn more" aria-label="More options">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><use href="#i-more"/></svg>
-        </button>
+      <div class="post-grid">
+        <button class="grid-tile"><img src="assets/post1.png" width="480" height="472" alt=""><span class="tile-badge" aria-label="Multiple photos"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><rect x="8" y="3.4" width="12.6" height="12.6" rx="2.2"/><path d="M16 19.2a2 2 0 0 1-2 1.4H5.4A2 2 0 0 1 3.4 18.6V8.6"/></svg></span></button>
+        <button class="grid-tile"><img src="assets/post2.png" width="512" height="504" alt=""></button>
+        <button class="grid-tile"><img src="assets/story1.png" width="182" height="304" alt=""></button>
+        <button class="grid-tile"><img src="assets/story2.png" width="182" height="304" alt=""></button>
+        <button class="grid-tile"><img src="assets/avatar1.png" width="152" height="152" alt=""></button>
+        <button class="grid-tile"><img src="assets/me.png" width="208" height="208" alt=""></button>
+        <button class="grid-tile"><img src="assets/post2.png" width="512" height="504" alt=""></button>
+        <button class="grid-tile"><img src="assets/post1.png" width="480" height="472" alt=""><span class="tile-badge" aria-label="Multiple photos"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><rect x="8" y="3.4" width="12.6" height="12.6" rx="2.2"/><path d="M16 19.2a2 2 0 0 1-2 1.4H5.4A2 2 0 0 1 3.4 18.6V8.6"/></svg></span></button>
+        <button class="grid-tile"><img src="assets/story1.png" width="182" height="304" alt=""></button>
       </div>
-      <div class="post-copy">
-        <p class="post-body">Just tried out the new collection from Busshead — the quality is amazing and delivery was super fast. Been using it for a week now and it has completely changed my routine.</p>
-        <button class="more-inline" hidden>…more</button>
-      </div>
-      <div class="media">
-        <img src="assets/post1.png" alt="" />
-        <div class="carousel-index">1 / 3</div>
-      </div>
-      <div class="actions">
-        <button class="action" data-toggle="like"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><use href="#i-like"/></svg><span class="count">8</span></button>
-        <button class="action" data-toggle="dislike"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><use href="#i-dislike"/></svg><span class="count">2</span></button>
-        <button class="action"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><use href="#i-comment"/></svg><span class="count">12</span></button>
-        <span class="spring"></span>
-        <button class="action" data-toggle="save" aria-label="Save"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><use href="#i-save"/></svg></button>
-      </div>
-    </article>
-
-    <div class="separator"></div>
-
-    <article class="post text-post">
-      <div class="credit">
-        <div class="avatar"><img src="assets/me.png" alt="" /></div>
-        <div class="who">
-          <div class="name">William Jackson</div>
-          <div class="meta">1d ago</div>
-        </div>
-        <button class="icon-btn more" aria-label="More options">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><use href="#i-more"/></svg>
-        </button>
-      </div>
-      <p class="quote">Restock lands Friday 9am. Minis and the full collection, same drop.</p>
-      <div class="actions">
-        <button class="action on" data-toggle="like"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><use href="#i-like"/></svg><span class="count">31</span></button>
-        <button class="action" data-toggle="dislike"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><use href="#i-dislike"/></svg><span class="count">0</span></button>
-        <button class="action"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><use href="#i-comment"/></svg><span class="count">14</span></button>
-        <span class="spring"></span>
-        <button class="action" data-toggle="save" aria-label="Save"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><use href="#i-save"/></svg></button>
-      </div>
-    </article>
-
-    <div class="separator"></div>
-
-    <article class="post">
-      <div class="credit">
-        <div class="avatar"><img src="assets/me.png" alt="" /></div>
-        <div class="who">
-          <div class="name">William Jackson</div>
-          <div class="meta">3d ago</div>
-        </div>
-        <button class="icon-btn more" aria-label="More options">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><use href="#i-more"/></svg>
-        </button>
-      </div>
-      <div class="post-copy">
-        <p class="post-body">Packing orders all morning. If you ordered before midnight yesterday it is already on the van.</p>
-        <button class="more-inline" hidden>…more</button>
-      </div>
-      <div class="media">
-        <img src="assets/post2.png" alt="" />
-      </div>
-      <div class="actions">
-        <button class="action" data-toggle="like"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><use href="#i-like"/></svg><span class="count">19</span></button>
-        <button class="action" data-toggle="dislike"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><use href="#i-dislike"/></svg><span class="count">1</span></button>
-        <button class="action"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><use href="#i-comment"/></svg><span class="count">7</span></button>
-        <span class="spring"></span>
-        <button class="action" data-toggle="save" aria-label="Save"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><use href="#i-save"/></svg></button>
-      </div>
-    </article>
-
     </div><!-- /posts panel -->
 
     <div class="p-panel" data-panel="reels" hidden>
       <div class="reel-grid">
-        <button class="reel"><img src="assets/post1.png" alt="" /><span class="reel-meta"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.2 19 12 8 18.8z"/></svg>12.4K</span></button>
-        <button class="reel"><img src="assets/post2.png" alt="" /><span class="reel-meta"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.2 19 12 8 18.8z"/></svg>8,102</span></button>
-        <button class="reel"><img src="assets/story1.png" alt="" /><span class="reel-meta"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.2 19 12 8 18.8z"/></svg>5,640</span></button>
-        <button class="reel"><img src="assets/story2.png" alt="" /><span class="reel-meta"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.2 19 12 8 18.8z"/></svg>3,918</span></button>
-        <button class="reel"><img src="assets/me.png" alt="" /><span class="reel-meta"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.2 19 12 8 18.8z"/></svg>2,405</span></button>
-        <button class="reel"><img src="assets/avatar1.png" alt="" /><span class="reel-meta"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.2 19 12 8 18.8z"/></svg>1,772</span></button>
+        <button class="reel"><img src="assets/post1.png" width="480" height="472" alt="" /><span class="reel-meta"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.2 19 12 8 18.8z"/></svg>12.4K</span></button>
+        <button class="reel"><img src="assets/post2.png" width="512" height="504" alt="" /><span class="reel-meta"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.2 19 12 8 18.8z"/></svg>8,102</span></button>
+        <button class="reel"><img src="assets/story1.png" width="182" height="304" alt="" /><span class="reel-meta"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.2 19 12 8 18.8z"/></svg>5,640</span></button>
+        <button class="reel"><img src="assets/story2.png" width="182" height="304" alt="" /><span class="reel-meta"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.2 19 12 8 18.8z"/></svg>3,918</span></button>
+        <button class="reel"><img src="assets/me.png" width="208" height="208" alt="" /><span class="reel-meta"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.2 19 12 8 18.8z"/></svg>2,405</span></button>
+        <button class="reel"><img src="assets/avatar1.png" width="152" height="152" alt="" /><span class="reel-meta"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.2 19 12 8 18.8z"/></svg>1,772</span></button>
       </div>
     </div><!-- /reels panel -->
 
@@ -187,8 +128,8 @@
     <nav class="dock">
       <button class="tab" onclick="location.href='community.html'"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><use href="#i-home"/></svg><span>Home</span></button>
       <button class="tab"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><use href="#i-buzz"/></svg><span>Buzzins</span></button>
-      <button class="tab has-unread"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#i-bell"/></svg><span>Alerts</span></button>
       <button class="tab"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><use href="#i-save"/></svg><span>Saved</span></button>
+      <button class="tab on"><span class="pfp"><img src="assets/me.png" width="208" height="208" alt="" /></span><span>Profile</span></button>
     </nav>
     <div class="dock-right">
       <button class="fab" id="fab" aria-label="Create">
@@ -201,6 +142,7 @@
   </div>
 
   <div class="home-indicator"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </div>
 
 <script src="profile.js"></script>

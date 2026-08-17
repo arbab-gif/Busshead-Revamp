@@ -28,6 +28,7 @@
   <g id="i-text"><path d="M5 5.5h14M5 12h14M5 18.5h9"/></g>
   <g id="i-bell"><path d="M18.4 15.2V10a6.4 6.4 0 1 0-12.8 0v5.2L3.9 17.4h16.2z"/><path d="M10 20.4a2.2 2.2 0 0 0 4 0"/></g>
   <g id="i-eye"><path d="M1.8 12S5.9 5.4 12 5.4 22.2 12 22.2 12 18.1 18.6 12 18.6 1.8 12 1.8 12z"/><circle cx="12" cy="12" r="3.1"/></g>
+  <g id="i-share"><path d="M4 12v7a1.4 1.4 0 0 0 1.4 1.4h13.2A1.4 1.4 0 0 0 20 19v-7"/><path d="M12 3.5v12M7.8 7.7 12 3.5l4.2 4.2"/></g>
   <g id="i-chev"><path d="M9 5.5 15.5 12 9 18.5"/></g>
 </defs></svg>
 
@@ -45,9 +46,9 @@
 
   <!-- Header: wordmark left, search right -->
   <div class="header">
-    <img class="logo" src="assets/logo.png" alt="Bussit" />
-    <button class="icon-btn profile-btn" aria-label="Your profile" onclick="location.href='profile.html'">
-      <span class="profile-avatar"><img src="assets/me.png" alt="" /></span>
+    <img class="logo" src="assets/logo.png" width="192" height="192" alt="Bussit" />
+    <button class="icon-btn has-unread" aria-label="Notifications">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#i-bell"/></svg>
     </button>
   </div>
 
@@ -66,7 +67,7 @@
 
       <button class="story">
         <div class="story-ring live">
-          <div class="story-img"><img src="assets/story1.png" alt="" /></div>
+          <div class="story-img"><img src="assets/story1.png" width="182" height="304" alt="" /></div>
           <span class="live-badge">LIVE</span>
         </div>
         <div class="story-name">Zack</div>
@@ -74,28 +75,28 @@
 
       <button class="story">
         <div class="story-ring unwatched">
-          <div class="story-img"><img src="assets/story2.png" alt="" /></div>
+          <div class="story-img"><img src="assets/story2.png" width="182" height="304" alt="" /></div>
         </div>
         <div class="story-name">Allis</div>
       </button>
 
       <button class="story">
         <div class="story-ring unwatched">
-          <div class="story-img"><img src="assets/avatar1.png" alt="" /></div>
+          <div class="story-img"><img src="assets/avatar1.png" width="152" height="152" alt="" /></div>
         </div>
         <div class="story-name">Williams</div>
       </button>
 
       <button class="story">
         <div class="story-ring watched">
-          <div class="story-img"><img src="assets/me.png" alt="" /></div>
+          <div class="story-img"><img src="assets/me.png" width="208" height="208" alt="" /></div>
         </div>
         <div class="story-name">Marcus</div>
       </button>
 
       <button class="story">
         <div class="story-ring watched">
-          <div class="story-img"><img src="assets/story1.png" alt="" /></div>
+          <div class="story-img"><img src="assets/story1.png" width="182" height="304" alt="" /></div>
         </div>
         <div class="story-name">Dani</div>
       </button>
@@ -106,7 +107,7 @@
     <!-- POST 1 — image carousel. who → words → media → actions -->
     <article class="post">
       <div class="credit">
-        <div class="avatar"><img src="assets/avatar1.png" alt="" /></div>
+        <div class="avatar"><img src="assets/avatar1.png" width="152" height="152" alt="" /></div>
         <div class="who">
           <div class="name">William Jackson</div>
           <div class="meta">2h ago · <b>Follow</b></div>
@@ -120,13 +121,13 @@
         <button class="more-inline" hidden>…more</button>
       </div>
       <div class="media">
-        <img src="assets/post1.png" alt="Busshead product shot" />
+        <img src="assets/post1.png" width="480" height="472" alt="Busshead product shot" />
         <div class="carousel-index">1 / 3</div>
       </div>
       <div class="actions">
         <button class="action" data-toggle="like"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><use href="#i-like"/></svg><span class="count">8</span></button>
-        <button class="action" data-toggle="dislike"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><use href="#i-dislike"/></svg><span class="count">2</span></button>
-        <button class="action"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><use href="#i-comment"/></svg><span class="count">12</span></button>
+        <button class="action" data-toggle="comment"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><use href="#i-comment"/></svg><span class="count">12</span></button>
+        <button class="action" data-toggle="share" aria-label="Share"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#i-share"/></svg></button>
         <span class="spring"></span>
         <button class="action" data-toggle="save" aria-label="Save"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><use href="#i-save"/></svg></button>
       </div>
@@ -137,9 +138,9 @@
     <!-- SPONSORED — carries its own reach count -->
     <article class="post sponsored">
       <div class="credit">
-        <div class="avatar"><img src="assets/logo.png" alt="" /></div>
+        <div class="avatar"><img src="assets/logo.png" width="192" height="192" alt="" /></div>
         <div class="who">
-          <div class="name">Busshead Grabba</div>
+          <div class="name">Busshead Grabba<svg class="verified" width="15" height="15" viewBox="0 0 24 24" role="img" aria-label="Verified"><path fill="#1d9bf0" d="M12 1.5l2.4 2.1 3.2-.3.9 3.1 2.8 1.6-1.3 2.9 1.3 2.9-2.8 1.6-.9 3.1-3.2-.3L12 22.5l-2.4-2.1-3.2.3-.9-3.1L2.7 16l1.3-2.9L2.7 10.2 5.5 8.6l.9-3.1 3.2.3z"/><path fill="#fff" d="M10.6 15.4 7.5 12.3l1.35-1.35 1.75 1.75 4.05-4.05L16 10z"/></svg></div>
           <div class="meta"><span class="ad-tag">Sponsored</span></div>
         </div>
         <button class="icon-btn more" aria-label="More options">
@@ -151,12 +152,12 @@
         <button class="more-inline" hidden>…more</button>
       </div>
       <div class="media">
-        <img src="assets/post1.png" alt="" />
+        <img src="assets/post1.png" width="480" height="472" alt="" />
       </div>
       <div class="actions">
         <button class="action" data-toggle="like"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><use href="#i-like"/></svg><span class="count">96</span></button>
-        <button class="action" data-toggle="dislike"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><use href="#i-dislike"/></svg><span class="count">4</span></button>
-        <button class="action"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><use href="#i-comment"/></svg><span class="count">27</span></button>
+        <button class="action" data-toggle="comment"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><use href="#i-comment"/></svg><span class="count">27</span></button>
+        <button class="action" data-toggle="share" aria-label="Share"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#i-share"/></svg></button>
         <span class="spring"></span>
         <button class="action" data-toggle="save" aria-label="Save"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><use href="#i-save"/></svg></button>
       </div>
@@ -171,9 +172,9 @@
     <!-- POST 2 — video -->
     <article class="post">
       <div class="credit">
-        <div class="avatar"><img src="assets/me.png" alt="" /></div>
+        <div class="avatar"><img src="assets/me.png" width="208" height="208" alt="" /></div>
         <div class="who">
-          <div class="name">Amara Osei</div>
+          <div class="name">Amara Osei<svg class="verified" width="15" height="15" viewBox="0 0 24 24" role="img" aria-label="Verified"><path fill="#1d9bf0" d="M12 1.5l2.4 2.1 3.2-.3.9 3.1 2.8 1.6-1.3 2.9 1.3 2.9-2.8 1.6-.9 3.1-3.2-.3L12 22.5l-2.4-2.1-3.2.3-.9-3.1L2.7 16l1.3-2.9L2.7 10.2 5.5 8.6l.9-3.1 3.2.3z"/><path fill="#fff" d="M10.6 15.4 7.5 12.3l1.35-1.35 1.75 1.75 4.05-4.05L16 10z"/></svg></div>
           <div class="meta">4h ago · <b>Follow</b></div>
         </div>
         <button class="icon-btn more" aria-label="More options">
@@ -185,7 +186,7 @@
         <button class="more-inline" hidden>…more</button>
       </div>
       <div class="media">
-        <img src="assets/post2.png" alt="Busshead product video" />
+        <img src="assets/post2.png" width="512" height="504" alt="Busshead product video" />
         <button class="v-mute" aria-label="Unmute">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-mute"/></svg>
         </button>
@@ -194,8 +195,8 @@
       </div>
       <div class="actions">
         <button class="action on" data-toggle="like"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><use href="#i-like"/></svg><span class="count">24</span></button>
-        <button class="action" data-toggle="dislike"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><use href="#i-dislike"/></svg><span class="count">1</span></button>
-        <button class="action"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><use href="#i-comment"/></svg><span class="count">6</span></button>
+        <button class="action" data-toggle="comment"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><use href="#i-comment"/></svg><span class="count">6</span></button>
+        <button class="action" data-toggle="share" aria-label="Share"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#i-share"/></svg></button>
         <span class="spring"></span>
         <button class="action" data-toggle="save" aria-label="Save"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><use href="#i-save"/></svg></button>
       </div>
@@ -206,11 +207,11 @@
     <!-- POST — surfaced because someone you follow commented on it -->
     <article class="post">
       <div class="post-context">
-        <span class="ctx-avatar"><img src="assets/story1.png" alt="" /></span>
+        <span class="ctx-avatar"><img src="assets/story1.png" width="182" height="304" alt="" /></span>
         <span><b>Zack Morrison</b> commented on this</span>
       </div>
       <div class="credit">
-        <div class="avatar"><img src="assets/story2.png" alt="" /></div>
+        <div class="avatar"><img src="assets/story2.png" width="182" height="304" alt="" /></div>
         <div class="who">
           <div class="name">Dani Okafor</div>
           <div class="meta">5h ago · <b>Follow</b></div>
@@ -224,18 +225,18 @@
         <button class="more-inline" hidden>…more</button>
       </div>
       <div class="media">
-        <img src="assets/post2.png" alt="" />
+        <img src="assets/post2.png" width="512" height="504" alt="" />
       </div>
       <div class="actions">
         <button class="action" data-toggle="like"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><use href="#i-like"/></svg><span class="count">42</span></button>
-        <button class="action" data-toggle="dislike"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><use href="#i-dislike"/></svg><span class="count">1</span></button>
-        <button class="action"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><use href="#i-comment"/></svg><span class="count">18</span></button>
+        <button class="action" data-toggle="comment"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><use href="#i-comment"/></svg><span class="count">18</span></button>
+        <button class="action" data-toggle="share" aria-label="Share"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#i-share"/></svg></button>
         <span class="spring"></span>
         <button class="action" data-toggle="save" aria-label="Save"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><use href="#i-save"/></svg></button>
       </div>
       <!-- the comment that surfaced it -->
       <div class="surfaced-comment">
-        <span class="sc-avatar"><img src="assets/story1.png" alt="" /></span>
+        <span class="sc-avatar"><img src="assets/story1.png" width="182" height="304" alt="" /></span>
         <span class="sc-body">
           <span class="sc-top">Zack Morrison <span>· 3h</span></span>
           <span class="sc-text">Grabbed two on the way to work. The packaging on this batch is a step up.</span>
@@ -248,7 +249,7 @@
     <!-- POST — text post: its own form, yellow spine -->
     <article class="post text-post">
       <div class="credit">
-        <div class="avatar"><img src="assets/avatar1.png" alt="" /></div>
+        <div class="avatar"><img src="assets/avatar1.png" width="152" height="152" alt="" /></div>
         <div class="who">
           <div class="name">Tobi Adeyemi</div>
           <div class="meta">6h ago · <b>Follow</b></div>
@@ -260,8 +261,8 @@
       <p class="quote">Does anyone know when the minis restock? Missed the last drop and I&apos;m not making that mistake again.</p>
       <div class="actions">
         <button class="action" data-toggle="like"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><use href="#i-like"/></svg><span class="count">11</span></button>
-        <button class="action" data-toggle="dislike"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><use href="#i-dislike"/></svg><span class="count">0</span></button>
-        <button class="action"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><use href="#i-comment"/></svg><span class="count">9</span></button>
+        <button class="action" data-toggle="comment"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><use href="#i-comment"/></svg><span class="count">9</span></button>
+        <button class="action" data-toggle="share" aria-label="Share"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#i-share"/></svg></button>
         <span class="spring"></span>
         <button class="action" data-toggle="save" aria-label="Save"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><use href="#i-save"/></svg></button>
       </div>
@@ -275,8 +276,8 @@
     <nav class="dock">
       <button class="tab on"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><use href="#i-home"/></svg><span>Home</span></button>
       <button class="tab"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><use href="#i-buzz"/></svg><span>Buzzins</span></button>
-      <button class="tab has-unread"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#i-bell"/></svg><span>Alerts</span></button>
       <button class="tab"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><use href="#i-save"/></svg><span>Saved</span></button>
+      <button class="tab" onclick="location.href='profile.html'"><span class="pfp"><img src="assets/me.png" width="208" height="208" alt="" /></span><span>Profile</span></button>
     </nav>
     <div class="dock-right">
       <button class="fab" id="fab" aria-label="Create">
@@ -302,10 +303,9 @@
 
     <div class="composer-scroll">
       <div class="composer-author">
-        <span class="avatar"><img src="assets/avatar1.png" alt="" /></span>
+        <span class="avatar"><img src="assets/avatar1.png" width="152" height="152" alt="" /></span>
         <span class="who">
           <span class="name">William Jackson</span>
-          <span class="role">Wholesaler</span>
         </span>
       </div>
 
@@ -339,6 +339,80 @@
     </div>
     <div class="bsheet-list" id="viewersList"></div>
   </section>
+
+  <!-- Comments -->
+  <div class="bsheet-backdrop" id="commentsBackdrop"></div>
+  <section class="bsheet" id="commentsSheet" aria-hidden="true">
+    <div class="bsheet-grab"></div>
+    <div class="bsheet-head">
+      <h2>Comments</h2>
+      <span class="bsheet-count" id="commentsCount"></span>
+      <button class="icon-btn" id="commentsClose" aria-label="Close">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="bsheet-list" id="commentsList"></div>
+    <div class="reply-bar" id="replyBar" hidden>
+      Replying to <b id="replyWho"></b>
+      <button type="button" id="replyCancel" aria-label="Cancel reply">Cancel</button>
+    </div>
+    <form class="comment-compose" id="commentForm">
+      <span class="viewer-avatar"><img src="assets/me.png" width="208" height="208" alt="" /></span>
+      <input id="commentInput" placeholder="Add a comment…" autocomplete="off" />
+      <button type="submit" id="commentSend" disabled>Post</button>
+    </form>
+  </section>
+
+  <!-- Share — custom sheet: pick people, add a note, send -->
+  <div class="bsheet-backdrop" id="shareBackdrop"></div>
+  <section class="bsheet share-sheet" id="shareSheet" aria-hidden="true">
+    <div class="bsheet-grab"></div>
+    <div class="bsheet-head">
+      <h2>Share</h2>
+      <span class="bsheet-count" id="shareSelected"></span>
+      <button class="icon-btn" id="shareClose" aria-label="Close">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+
+    <div class="search-wrap compact">
+      <span class="search-icon">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><use href="#i-search"/></svg>
+      </span>
+      <input id="shareSearch" type="search" placeholder="Search people" autocomplete="off" />
+    </div>
+
+    <div class="share-people" id="sharePeople"></div>
+    <p class="share-empty" id="shareEmpty" hidden>No one found.</p>
+
+    <div class="share-actions">
+      <button class="share-act" data-share="story">
+        <span class="share-act-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><use href="#i-plus"/></svg></span>
+        <span class="share-act-label">My Story</span>
+      </button>
+      <button class="share-act" data-share="copy">
+        <span class="share-act-icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="8.6" y="8.6" width="11.8" height="11.8" rx="2.4"/><path d="M15.4 5.4H5.4A1.8 1.8 0 0 0 3.6 7.2v10"/></svg></span>
+        <span class="share-act-label">Copy</span>
+      </button>
+      <button class="share-act" data-share="bussins">
+        <span class="share-act-icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><use href="#i-buzz"/></svg></span>
+        <span class="share-act-label">Buzzins</span>
+      </button>
+      <button class="share-act" data-share="external">
+        <span class="share-act-icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-share"/></svg></span>
+        <span class="share-act-label">Share</span>
+      </button>
+    </div>
+
+    <form class="share-send" id="shareForm">
+      <input id="shareNote" placeholder="Add a message…" autocomplete="off" />
+      <button type="submit" id="shareSendBtn" disabled>
+        Send <span class="send-badge" id="sendBadge" hidden>0</span>
+      </button>
+    </form>
+  </section>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <!-- Create actions: speed dial expanding from the FAB -->
   <div class="dial-backdrop" id="dialBackdrop"></div>
